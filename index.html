@@ -174,9 +174,8 @@ tr.g td{border-top:0;padding-top:10px;font-size:10.5px;letter-spacing:.8px;text-
 const CONFIG={
   brand:{name:'Aura Integrasi Dinamika',product:'Smart Room Designer',primary:'#0e1830',accent:'#2f7fe8',accent2:'#1fa971'},
   contact:{whatsapp:'6285121566885',email:'sales@auraintegrasi.com'},
-  leadEndpoint:'',   /* paste the Google Apps Script web app URL here (see aid-lead-logger.gs). Empty = nothing is logged */
+  leadEndpoint:'https://script.google.com/macros/s/AKfycbz2JsC3Dkx-kUKeNCJffjOtzOBbAPyr9B_x6RgSTV25oy6yMKWeX4aw-wlxrLSpIO_sng/exec',   /* Google Apps Script web app: logs each design to the Leads sheet and emails sales when a design is sent */
   shareBase:'https://www.auraintegrasi.com/room-designer',      /* page address used in 'Open this design' links. Empty = this page. Set it to the website page that hosts the designer */
-  leadEndpoint:'',              // optional: URL that accepts POST JSON (Google Apps Script, Zapier, CRM...)
   /* classroom displays. act = active screen area (m); fw/fh = frame size. Real datasheet figures where published, est:true = calculated */
   classModels:{
    e3:{brand:'MAXHUB',name:'E3 Series',short:'MAXHUB E3',cap:'basic',kind:'e3',est:true,sizes:[{d:65,model:'E6530'},{d:75,model:'E7530'},{d:86,model:'E8630'}]},
