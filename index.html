@@ -175,7 +175,7 @@ const CONFIG={
   brand:{name:'Aura Integrasi Dinamika',product:'Smart Room Designer',primary:'#0e1830',accent:'#2f7fe8',accent2:'#1fa971'},
   contact:{whatsapp:'6285121566885',email:'sales@auraintegrasi.com'},
   leadEndpoint:'',   /* paste the Google Apps Script web app URL here (see aid-lead-logger.gs). Empty = nothing is logged */
-  shareBase:'',      /* page address used in 'Open this design' links. Empty = this page. Set it to the website page that hosts the designer */
+  shareBase:'https://www.auraintegrasi.com/room-designer',      /* page address used in 'Open this design' links. Empty = this page. Set it to the website page that hosts the designer */
   leadEndpoint:'',              // optional: URL that accepts POST JSON (Google Apps Script, Zapier, CRM...)
   /* classroom displays. act = active screen area (m); fw/fh = frame size. Real datasheet figures where published, est:true = calculated */
   classModels:{
@@ -1800,7 +1800,9 @@ function needsLines(){const m=M,L=[],meet=isMeet(),disp=m.bom.find(r=>r.g==='dis
  if(srcText())L.push(`${nd('src')}: ${srcText()}`);
  return L}
 /* quiet log (Google Sheet) once the customer shows intent: send, PDF, link or brief. Nothing is sent before that. */
-function leadPing(status){if(!CONFIG.leadEndpoint)return;
+function leadPing(status){
+ try{if(window.parent&&window.parent!==window)window.parent.postMessage({aid:'room-designer',status:status,ref:refCode()},'*')}catch(e){}
+ if(!CONFIG.leadEndpoint)return;
  try{const D=pdfData();fetch(CONFIG.leadEndpoint,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},
   body:JSON.stringify({ref:refCode(),status,ts:new Date().toISOString(),lang:S.lang,src:SRC,brief:BRIEF,lead:LEAD,needs:D.needs,parts:D.bom.map(r=>r.g+': '+r.name+' x '+r.q),link:designLink(),device:/Mobi/.test(navigator.userAgent)?'mobile':'desktop'})})}catch(e){console.error(e)}}
 const sendLead=()=>leadPing('sent');
@@ -1813,6 +1815,9 @@ function renderBrief(){const gk={when:'w',rooms:'r',buyer:'b'},grp=(k,keys)=>`<l
 function openBrief(){renderBrief();$('#modal').classList.add('on');leadPing('interested')}
 function briefPick(v){const[k,x]=v.split(':');BRIEF[k]=BRIEF[k]===x?'':x;renderBrief()}
 restoreFromLink();
+/* landing-page presets: ?room=classroom skips the first screen, ?room=meeting jumps to the meeting-room types */
+(function(){try{if(/[#&]d=/.test(location.hash||''))return;const r=new URLSearchParams(location.search).get('room');
+ if(r==='classroom'||r==='meeting')setTimeout(()=>{const b=document.querySelector('#wiz [data-wspace="'+r+'"]');if(b)b.click()},350)}catch(e){}})();
 
 </script>
 </body>
