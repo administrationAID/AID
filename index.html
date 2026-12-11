@@ -1574,6 +1574,8 @@ Object.assign(SC,{
  ccCmd:{space:'command',ic:'🛰️',layout:'cc',people:14,room:[14,11,3.6],dev:[],ov:[],lim:{W:[10,18],L:[9,16],H:[3,4],P:[8,26]},rng:[8,26],rp:'byom',cc:{ifpN:2,dash:4,ipc:16,cams:1}},
  ccStrat:{space:'command',ic:'🌐',layout:'cc',people:24,room:[18,14,4],dev:[],ov:[],lim:{W:[14,22],L:[11,19],H:[3.2,4],P:[14,36]},rng:[14,36],rp:'byom',cc:{ifpN:2,dash:6,ipc:32,cams:2}}});
 SPACES.command=['ccOps','ccMon','ccCmd','ccStrat'];
+/* the wizard opens the designer directly with this one wide-range room: the sliders cover the small ops room up to the largest crisis centre */
+SC.ccMax=Object.assign({},SC.ccStrat,{ic:'🛰️',room:[22,19,4],lim:{W:[6,22],L:[6,19],H:[2.8,4],P:[2,36]},rng:[2,36],cc:Object.assign({},SC.ccStrat.cc)});
 const CCW={panel:[1.2176,0.6849],bezels:[0.88,1.8,3.5],brands:['Philips','LG','Samsung'],maxW:15,maxCols:12};
 /* LED: 16:9 cabinets of 600 x 337.5 mm. px = cabinet resolution at each pitch (real pitch in mm) */
 const CCL={cab:[0.6,0.3375],px:[
@@ -1606,7 +1608,7 @@ function ccLayout(N){
  return{seats,capacity:cap,sup,z0,rows,per,Rc,pw,dp}}
 function ccCap(){const p=S.people;let r=99;try{r=ccLayout(999).capacity}finally{S.people=p}return Math.max(1,r)}
 /* ---- wall: recommended size and the chosen type ---- */
-SC.ccOps.cc.theme='security';SC.ccMon.cc.theme='network';SC.ccCmd.cc.theme='transport';SC.ccStrat.cc.theme='military';
+SC.ccOps.cc.theme='security';SC.ccMon.cc.theme='network';SC.ccCmd.cc.theme='transport';SC.ccStrat.cc.theme='military';SC.ccMax.cc.theme='cctv';
 function ccWallSize(kind,lay,pitchKey){
  const{W,H}=S,c=S.cc,wmax=Math.min(CCW.maxW,W-0.6),dmax=lay.sup.z+0.2,yb=0.95,top=H-0.3,hMax=H-1.25,hNeed=dmax/7;let o;
  if(kind==='lcd'){const[pw,ph]=CCW.panel,b=c.bezel/1000,maxC=Math.min(CCW.maxCols,Math.floor((wmax+b)/(pw+b))),maxR=Math.max(1,Math.floor((top-yb+b)/(ph+b))),
@@ -1924,8 +1926,8 @@ ccMerge(I18N.en,{
  space:{command:'Command centre',command_d:'Monitoring room for operations, security and networks'},
  groups:{ccwall:'Main display wall',ccvp:'Video processing & cabling',ccin:'Signal sources',ccdesk:'Operator desks',ccfloor:'Raised floor',ccctl:'Wall control'},
  layout:{cc:'Curved rows'},
- sc:{ccOps:{n:'Operations room',d:'2–8 operators'},ccMon:{n:'Monitoring room (NOC / SOC)',d:'4–14 operators'},ccCmd:{n:'Command centre',d:'8–26 operators'},ccStrat:{n:'Strategic / crisis centre',d:'14–36 operators'}},
- cls:{ccOps:{rec:'LCD videowall, about 3 × 2 panels.'},ccMon:{rec:'Large LCD videowall, or a fine-pitch LED wall.'},ccCmd:{rec:'Fine-pitch LED wall, P1.2 to P1.5.'},ccStrat:{rec:'LED wall up to 15 m wide, P1.5 to P1.9.'}},
+ sc:{ccOps:{n:'Operations room',d:'2–8 operators'},ccMon:{n:'Monitoring room (NOC / SOC)',d:'4–14 operators'},ccCmd:{n:'Command centre',d:'8–26 operators'},ccMax:{n:'Command centre',d:'2–36 operators'},ccMax:{n:'Command centre',d:'2–36 operator'},ccStrat:{n:'Strategic / crisis centre',d:'14–36 operators'}},
+ cls:{ccOps:{rec:'LCD videowall, about 3 × 2 panels.'},ccMon:{rec:'Large LCD videowall, or a fine-pitch LED wall.'},ccCmd:{rec:'Fine-pitch LED wall, P1.2 to P1.5.'},ccMax:{rec:'LCD videowall for smaller rooms, LED wall for wide rooms.'},ccStrat:{rec:'LED wall up to 15 m wide, P1.5 to P1.9.'}},
  cc:{p2h:'What type of command centre?',p2s:'The room type sets the size limits for the room, the operators and the video wall.',
   fit:'This room fits up to {n} operator desks with the current size and monitors.',
   room:'Your room',ops:'Operator desks',mon:'Monitors per desk',mon1:'1 monitor',mon2:'2 monitors',raised:'Raised floor',raisedD:'Cables run under the floor, so desk cables stay short.',
@@ -1959,7 +1961,7 @@ ccMerge(I18N.id,{
  groups:{ccwall:'Video wall utama',ccvp:'Video processing & kabel',ccin:'Sumber sinyal',ccdesk:'Meja operator',ccfloor:'Raised floor',ccctl:'Wall control'},
  layout:{cc:'Baris melengkung'},
  sc:{ccOps:{n:'Operations room',d:'2–8 operator'},ccMon:{n:'Monitoring room (NOC / SOC)',d:'4–14 operator'},ccCmd:{n:'Command centre',d:'8–26 operator'},ccStrat:{n:'Strategic / crisis centre',d:'14–36 operator'}},
- cls:{ccOps:{rec:'LCD videowall, sekitar 3 × 2 panel.'},ccMon:{rec:'LCD videowall besar, atau LED fine-pitch.'},ccCmd:{rec:'LED wall fine-pitch, P1.2 sampai P1.5.'},ccStrat:{rec:'LED wall sampai lebar 15 m, P1.5 sampai P1.9.'}},
+ cls:{ccOps:{rec:'LCD videowall, sekitar 3 × 2 panel.'},ccMon:{rec:'LCD videowall besar, atau LED fine-pitch.'},ccCmd:{rec:'LED wall fine-pitch, P1.2 sampai P1.5.'},ccMax:{rec:'LCD videowall untuk ruangan lebih kecil, LED wall untuk ruangan lebar.'},ccStrat:{rec:'LED wall sampai lebar 15 m, P1.5 sampai P1.9.'}},
  cc:{p2h:'Command centre tipe apa?',p2s:'Tipe ruang menentukan batas ukuran ruang, jumlah operator dan video wall.',
   fit:'Ruang ini muat sampai {n} meja operator dengan ukuran dan monitor sekarang.',
   room:'Ruang Anda',ops:'Meja operator',mon:'Monitor per meja',mon1:'1 monitor',mon2:'2 monitor',raised:'Raised floor',raisedD:'Kabel lewat bawah lantai, jadi kabel meja tetap pendek.',
@@ -2008,7 +2010,7 @@ function ccNotes(){if(!M||!M.cc)return;const K=M.cc,w=K.wall;
  const d=$('#ccDisp');if(d)d.innerHTML=ccDispHtml();const p=$('#ccProc');if(p)p.innerHTML=ccProcHtml();
  ['cols','rows'].forEach(k=>{const e=$('[data-ccr='+k+']');if(e){e.max=w['max'+(k==='cols'?'C':'R')];e.value=w[k];const v=$('#vc_'+k);if(v)v.textContent=w[k]}})}
 function ccLeft(){const sc=SC[S.scenario],lim=sc.lim,c=S.cc,K=M&&M.cc;
- let h=`<section class="card sumc"><div class="srow"><div><small>${t('wiz.design')}</small><b>${t('space.command')}</b></div><button class="lnk" data-wopen="1">${t('wiz.change')}</button></div><div class="srow"><div><small>${t('wiz.roomType')}</small><b>${t('sc.'+S.scenario+'.n')}</b></div><button class="lnk" data-wopen="2">${t('wiz.change')}</button></div><div class="clsn"><div><b>${t('cls.rec')}:</b> ${t('cls.'+S.scenario+'.rec')}</div></div></section>`;
+ let h=`<section class="card sumc"><div class="srow"><div><small>${t('wiz.design')}</small><b>${t('space.command')}</b></div><button class="lnk" data-wopen="1">${t('wiz.change')}</button></div><div class="clsn"><div><b>${t('cls.rec')}:</b> ${t('cls.'+S.scenario+'.rec')}</div></div></section>`;
  const ppl=`<label class="dev" style="border:0;margin-top:6px"><input type="checkbox" id="ppl" ${S.showPeople?'checked':''}><span class="sw"></span><div><b>${t('showPeople')}</b></div></label>`;
  h+=card(2,t('cc.room'),sliderRow('W',t('width'),lim.W[0],lim.W[1],0.5,S.W,' m')+sliderRow('L',t('length'),lim.L[0],lim.L[1],0.5,S.L,' m')+sliderRow('H',t('height'),lim.H[0],lim.H[1],0.1,S.H,' m')+
   sliderRow('people',t('cc.ops'),Math.min(lim.P[0],peopleMax()),peopleMax(),1,S.people,'')+`<div class="note" id="fitNote" style="margin:-2px 0 6px">${t('cc.fit',{n:peopleMax()})}</div>`+
@@ -2422,7 +2424,7 @@ document.addEventListener('click',e=>{
  const o=e.target.closest('[data-wopen]');if(o){openWiz(+o.dataset.wopen===2&&S.space!=='classroom'?2:1,false);return}
  const w=e.target.closest('#wiz [data-wspace],#wiz [data-wsc],#wiz [data-wback],#wiz [data-wclose]');if(!w)return;const d=w.dataset;
  if(d.wspace==='classroom'){applyScenario('classroom');closeWiz()}
- else if(d.wspace==='command'){applyScenario('ccStrat');{const lm=SC.ccStrat.lim;S.W=lm.W[1];S.L=lm.L[1];S.H=lm.H[1];fitCamera();refresh();renderLeft()}closeWiz()}
+ else if(d.wspace==='command'){applyScenario('ccMax');{const lm=SC.ccMax.lim;S.W=lm.W[1];S.L=lm.L[1];S.H=lm.H[1];fitCamera();refresh();renderLeft()}closeWiz()}
  else if(d.wspace==='meeting'){WIZ.kind=d.wspace;$$('#wiz .wz-k').forEach(e=>e.style.display=e.dataset.k===d.wspace?'':'none');wizGo(2)}
  else if(d.wsc){applyScenario(d.wsc);closeWiz()}
  else if(d.wback)wizGo(1);
