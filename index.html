@@ -254,7 +254,7 @@ const hex=(h,a=1)=>{h=h.replace('#','');return[parseInt(h.slice(0,2),16)/255,par
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const isMeet=()=>S.space==='meeting';
 const I18N={en:{
- tagline:'Choose a classroom, meeting room or command centre, see it in 3D, and send your design to our team on WhatsApp. No sign-up.',
+ tagline:'Design your room in minutes. Choose a classroom, meeting room or command centre, see it in 3D, and send your design to our team on WhatsApp. No sign-up.',
  steps:{c:{byod:'Student & teacher devices (optional)',space:'What are you designing?',room:'Your room',seating:'Seating',cap:'What does the display need to do?',display:'Choose your display',quote:'Your quote'},
         m:{space:'What are you designing?',room:'Your room',template:'Room type',platform:'Display only, or interactive?',solution:'Core solution',byom:'Videobar and display',dtype:'Display type',pro:'Camera, audio and display'}},
  space:{classroom:'Classroom',classroom_d:'School or campus teaching space',meeting:'Meeting room',meeting_d:'Meetings, video calls, presentations'},
@@ -397,7 +397,7 @@ tip:{ibNative:'{b} runs its own Teams Rooms, Zoom Rooms or Google Meet software.
   svc1:{n:'Cabling, mounting & installation'},svc2:{n:'Training & handover'}}
 }};
 I18N.id={
- tagline:'Pilih ruang kelas, ruang meeting atau command centre, lihat dalam 3D, lalu kirim desain ke tim kami lewat WhatsApp. Tanpa daftar.',
+ tagline:'Rancang ruangan Anda dalam hitungan menit. Pilih ruang kelas, ruang meeting atau command centre, lihat dalam 3D, lalu kirim desain ke tim kami lewat WhatsApp. Tanpa daftar.',
  steps:{c:{byod:'Perangkat siswa & guru (opsional)',space:'Apa yang ingin dirancang?',room:'Ruangan Anda',seating:'Tempat duduk',cap:'Display ini perlu bisa apa?',display:'Pilih display',quote:'Penawaran'},
         m:{space:'Apa yang ingin dirancang?',room:'Ruangan Anda',template:'Tipe ruangan',platform:'Hanya display, atau interaktif?',solution:'Solusi inti',byom:'Videobar dan display',dtype:'Jenis display',pro:'Kamera, audio dan display'}},
  space:{classroom:'Ruang kelas',classroom_d:'Ruang belajar sekolah atau kampus',meeting:'Ruang meeting',meeting_d:'Meeting, video call, presentasi'},
@@ -1846,7 +1846,7 @@ ccMerge(I18N.en,{
   ctl:'Wall control',ctlNote:'A touch panel on the supervisor desk (the highest operator level) controls what the wall shows.',
   vp:'Video processor',vpAuto:'Auto',vpNote:'Without network sources a chassis-based processor is used.',
   vpWin:'Network sources need a Windows-based videowall controller (Datapath).',vpLed:'LED walls use a Novastar processor.',
-  wHide:'Hide wiring in the 3D view',wShow:'Show wiring in the 3D view',wiring:'Wiring',wRaised:'under the raised floor',wCeil:'in the ceiling tray',wt:{hdmi:'HDMI cable, up to 10 m',ext:'Cat6 HDMI extender, up to 70 m',eth:'Ethernet to LED cabinets',net:'Network: dashboards, CCTV streams',ctl:'Control: touch panel to controller'},
+  wHide:'Hide wiring in the 3D view',wShow:'Show wiring in the 3D view',wiring:'Wiring',wRaised:'under the raised floor',wCeil:'along the floor',wt:{hdmi:'HDMI cable, up to 10 m',ext:'Cat6 HDMI extender, up to 70 m',eth:'Ethernet to LED cabinets',net:'Network: dashboards, CCTV streams',ctl:'Control: touch panel to controller'},
   flow:'Signal path',m:{ops:'Operator desks',wall:'Video wall',res:'Resolution',dist:'Nearest / farthest operator',type:'Display',in:'Signal inputs',proc:'Video processor',out:'Display outputs',cab:'HDMI cable runs'},
   mVal:{ops:'{n} of {r} + 1 supervisor',cab:'{a} direct, {b} with extender',cabLong:'longest about {l} m',inVal:'{n} local',inNet:'{n} local + {s} network',outLcd:'{n} HDMI',outLed:'{n} Ethernet ports'},
   w:{cap:'Only {c} desks fit; you asked for {n}. Make the room wider or longer.',wide:'The wall is wider than 15 m.',pitch:'At {d} m from the nearest operator, {p} may show pixels. A finer pitch, or a first row further from the wall, gives a cleaner picture.',long:'A cable run of about {l} m is longer than 70 m. Add a second processor room or move it closer.'},
@@ -1880,7 +1880,7 @@ ccMerge(I18N.id,{
   ctl:'Wall control',ctlNote:'Touch panel di meja supervisor (level operator tertinggi) mengatur apa yang tampil di wall.',
   vp:'Video processor',vpAuto:'Otomatis',vpNote:'Tanpa sumber network dipakai processor berbasis chassis.',
   vpWin:'Sumber network memakai Windows-based videowall controller (Datapath).',vpLed:'LED wall memakai processor Novastar.',
-  wHide:'Sembunyikan wiring di view 3D',wShow:'Tampilkan wiring di view 3D',wiring:'Wiring',wRaised:'di bawah raised floor',wCeil:'di cable tray plafon',wt:{hdmi:'Kabel HDMI, sampai 10 m',ext:'Extender HDMI Cat6, sampai 70 m',eth:'Ethernet ke cabinet LED',net:'Network: dashboard, stream CCTV',ctl:'Kontrol: touch panel ke controller'},
+  wHide:'Sembunyikan wiring di view 3D',wShow:'Tampilkan wiring di view 3D',wiring:'Wiring',wRaised:'di bawah raised floor',wCeil:'di sepanjang lantai',wt:{hdmi:'Kabel HDMI, sampai 10 m',ext:'Extender HDMI Cat6, sampai 70 m',eth:'Ethernet ke cabinet LED',net:'Network: dashboard, stream CCTV',ctl:'Kontrol: touch panel ke controller'},
   flow:'Jalur sinyal',m:{ops:'Meja operator',wall:'Video wall',res:'Resolusi',dist:'Operator terdekat / terjauh',type:'Display',in:'Input sinyal',proc:'Video processor',out:'Output display',cab:'Kabel HDMI'},
   mVal:{ops:'{n} dari {r} + 1 supervisor',cab:'{a} langsung, {b} pakai extender',cabLong:'terpanjang sekitar {l} m',inVal:'{n} lokal',inNet:'{n} lokal + {s} network',outLcd:'{n} HDMI',outLed:'{n} port Ethernet'},
   w:{cap:'Hanya {c} meja yang muat, Anda minta {n}. Lebarkan atau panjangkan ruang.',wide:'Wall lebih lebar dari 15 m.',pitch:'Pada jarak {d} m dari operator terdekat, {p} mungkin masih terlihat pikselnya. Pitch lebih halus, atau baris pertama lebih jauh dari wall, memberi gambar lebih bersih.',long:'Kabel sekitar {l} m lebih panjang dari 70 m. Tambah ruang processor kedua atau dekatkan.'},
@@ -1942,7 +1942,7 @@ function ccRightHead(){const K=M.cc,w=K.wall,c=K.cnt,r=K.runs,V=K.vp,resN=w.rx>=
 
 /* ---- wiring overlay: cable routes drawn on the label layer, colour coded by type ---- */
 const CCWC={hdmi:'#19d3ff',ext:'#ffb020',eth:'#a78bfa',net:'#3ddc84',ctl:'#ff6fb5'};
-function ccWires(){const K=M.cc,c=S.cc,H=S.H,{W,L}=S,w=[],yL=c.raised?0.03:H-0.28,vp=[0,1.1,-1.3],tz=-0.7;
+function ccWires(){const K=M.cc,c=S.cc,H=S.H,{W,L}=S,w=[],yL=c.raised?-0.14:0.025,vp=[0,1.1,-1.3],tz=-0.7;
  const route=(ty,x,y,z,seed,len,end)=>{const o=((seed*7)%11-5)*0.035;return{ty,len,pts:[[x,y,z],[x,yL+o*0.4,z],[x,yL+o*0.4,tz+o],[o,yL+o*0.4,tz+o],end||[o,vp[1]+o*0.3,vp[2]]]}};
  let sd=0;
  M.seats.concat([M.sup]).forEach(s=>{for(let k=0;k<c.mon;k++){const len=ccRun(s.x,s.z),x=s.x+(k-(c.mon-1)/2)*0.2;w.push(route(len>CCEXT?'ext':'hdmi',x,0.78,s.z-0.35,sd++,len))}});
@@ -1992,7 +1992,7 @@ function ccPdfD(m){const K=m.cc,w=K.wall,c=S.cc,r=K.runs,res=w.rx+' x '+w.ry+' p
  const extra=[['Operators',`${m.seats.length} of ${S.people} operator desks + 1 supervisor desk, ${c.mon} monitor(s) per desk`],['Video wall',`${w.w.toFixed(1)} x ${w.h.toFixed(1)} m, ${res}`],
   ['Nearest / farthest operator',`${K.near.toFixed(1)} m / ${K.far.toFixed(1)} m from the wall`],['Video processor',`${K.vp.name}${K.vp.cnt>1?' x '+K.vp.cnt:''}`],
   ['Signal inputs / outputs',`${K.cnt.local+c.dash+c.ipc} inputs, ${K.kind==='lcd'?K.cnt.out+' HDMI outputs':K.vp.ports+' Ethernet ports'}`],['HDMI cable runs',`${r.inShort+r.outShort} direct, ${r.inExt+r.outExt} with Cat6 extender (longest about ${Math.round(r.longest)} m)`],
-  ['Wall control',`${c.ctrl==='extron'?'Extron':'Crestron'} touch panel on the supervisor desk`],['Floor',c.raised?'Raised access floor, cables under the floor':'Standard floor, cables through the ceiling']];
+  ['Wall control',`${c.ctrl==='extron'?'Extron':'Crestron'} touch panel on the supervisor desk`],['Floor',c.raised?'Raised access floor, cables under the floor':'Standard floor, cables run along the floor']];
  const hl=[['Video wall.',K.kind==='lcd'?`An LCD videowall of ${w.cols} x ${w.rows} panels with ${c.bezel} mm bezels, ${w.w.toFixed(1)} m wide.`:`A seamless LED wall at ${K.pitch}, ${w.w.toFixed(1)} m wide.`],
   ['Operator view.',`Operator desks sit in curved rows facing the wall; the closest operator is ${K.near.toFixed(1)} m away.`],['Supervisor.','The supervisor desk carries the wall-control touch panel, so the wall layout is controlled from the top of the room.'],
   ['Signal room.','The video processor sits in a dedicated room behind the wall; operator desk signals are shown on the wall.']];
