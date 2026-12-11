@@ -139,6 +139,7 @@ tr.g td{border-top:0;padding-top:10px;font-size:10.5px;letter-spacing:.8px;text-
 #modal.on{display:flex}
 .mb{background:#fff;border-radius:14px;padding:20px;width:min(440px,100%);max-height:94vh;overflow:auto}
 .mb h2{margin:0 0 4px;color:var(--navy);font-size:18px}
+.mb.wide{width:min(1180px,100%)}.sldt{width:100%;border-collapse:collapse;font-size:12.5px}.sldt th{background:var(--navy);color:#fff;text-align:left;padding:6px 8px;font-size:12px}.sldt td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}.sldt tr:nth-child(even) td{background:#f6f9fd}
 .mb input,.mb textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin:3px 0 8px}
 .mb label{font-size:12px;color:var(--muted)}
 .mb a.btn{display:block;text-align:center;text-decoration:none;margin-top:6px}
@@ -1528,7 +1529,7 @@ function renderRight(){
  $('#right').innerHTML=h}
 function renderChips(){
  $('#viewChips').innerHTML=['3d','plan'].map(v=>`<button class="chip ${S.view===v?'on':''}" data-view="${v}">${t('view.'+(v==='3d'?'d3':'plan'))}</button>`).join('');
- $('#lblChips').innerHTML=`<button class="chip ${S.labels?'on':''}" data-act="labels">${t('labels')}</button>`+(isCC()?`<button class="chip ${S.cc.wiring?'on':''}" data-act="wiring">${t('cc.wiring')}</button>`:'')+(S.labels?`<button class="chip ${S.lblOut?'on':''}" data-act="lblOut" title="${t('lblOutT')}">${t('lblOut')}</button>`+(Object.keys(S.lblPos||{}).length?`<button class="chip" data-act="lblReset">${t('lblReset')}</button>`:''):'');
+ $('#lblChips').innerHTML=`<button class="chip ${S.labels?'on':''}" data-act="labels">${t('labels')}</button>`+(isCC()?`<button class="chip ${S.cc.wiring?'on':''}" data-act="wiring">${t('cc.wiring')}</button>`+`<button class="chip" data-act="sld">${sl('chip')}</button>`:'')+(S.labels?`<button class="chip ${S.lblOut?'on':''}" data-act="lblOut" title="${t('lblOutT')}">${t('lblOut')}</button>`+(Object.keys(S.lblPos||{}).length?`<button class="chip" data-act="lblReset">${t('lblReset')}</button>`:''):'');
  $('#tgV').textContent=t('grp.view');$('#tgS').textContent=t('grp.show');$('#tgC').textContent=t('grp.cov');
  const C={audio:'#1fa971',mic:'#408cff',cam:'#ff9f1c'};
  $('#ovChips').innerHTML=!isMeet()?'':['audio','mic','cam'].filter(k=>M.has[k]).map(k=>`<button class="chip ${S.overlays[k]?'on':''}" data-ov="${k}" style="--c:${C[k]}">${t('ov.'+k)}</button>`).join('');
@@ -1641,7 +1642,7 @@ function ccBuild(){
  const inShort=runs.filter(r=>r.len<=CCEXT).length,inExt=runs.filter(r=>r.len>CCEXT).length,outExt=outRuns.filter(r=>r.len>CCEXT).length,outShort=outRuns.length-outExt;
  /* the same desks without a raised floor, to show what the floor saves */
  const alt=S.cc.raised;c.raised=!alt;let altExt=0;{const r2=[];lay.seats.forEach(s=>{for(let k=0;k<c.mon;k++)r2.push(ccRun(s.x,s.z))});for(let k=0;k<c.mon;k++)r2.push(ccRun(0,lay.sup.z));altExt=r2.filter(l=>l>CCEXT).length}c.raised=alt;
- const longest=Math.max(0,...runs.map(r=>r.len),...outRuns.map(r=>r.len));K.runs={inShort,inExt,outExt,outShort,longest,altExt,deskExt:runs.filter(r=>r.t==='desk'&&r.len>CCEXT).length};
+ const longest=Math.max(0,...runs.map(r=>r.len),...outRuns.map(r=>r.len));K.runs={inShort,inExt,outExt,outShort,longest,altExt,deskExt:runs.filter(r=>r.t==='desk'&&r.len>CCEXT).length};{const g=ty=>({s:runs.filter(r=>r.t===ty&&r.len<=CCEXT).length,e:runs.filter(r=>r.t===ty&&r.len>CCEXT).length});K.rg={desk:g('desk'),ifp:g('ifp'),cam:g('cam')}}
  if(longest>CCEXTMAX)M.warn.push(t('cc.w.long',{l:longest.toFixed(0)}));
  /* ---- video processing ---- */
  const vp=K.vp={lines:[],name:'',in:local,out:outN,path:''};
@@ -1701,7 +1702,7 @@ const CLC=Object.assign({},CLM,{wall:hex('#eef3f9'),pad:hex('#dfe8f1'),base:hex(
 const ccH=hex;
 const CCPAL={bg:'#f2f6fb',card:'#ffffff',card2:'#e7eff9',ln:'#c9d9ec',mut:'#9db3cf',navy:'#12305c',blue:'#2f7fe8',cy:'#19b5e6',tl:'#14a39a',am:'#f5a524',gr:'#2fbf71',rd:'#e5484d'};
 const CCFONT={A:['.###.','#...#','#####','#...#','#...#'],B:['####.','#...#','####.','#...#','####.'],C:['.####','#....','#....','#....','.####'],D:['####.','#...#','#...#','#...#','####.'],E:['#####','#....','####.','#....','#####'],F:['#####','#....','####.','#....','#....'],G:['.####','#....','#..##','#...#','.###.'],H:['#...#','#...#','#####','#...#','#...#'],I:['#####','..#..','..#..','..#..','#####'],K:['#...#','#..#.','###..','#..#.','#...#'],L:['#....','#....','#....','#....','#####'],M:['#...#','##.##','#.#.#','#...#','#...#'],N:['#...#','##..#','#.#.#','#..##','#...#'],O:['.###.','#...#','#...#','#...#','.###.'],P:['####.','#...#','####.','#....','#....'],R:['####.','#...#','####.','#..#.','#...#'],S:['.####','#....','.###.','....#','####.'],T:['#####','..#..','..#..','..#..','..#..'],U:['#...#','#...#','#...#','#...#','.###.'],V:['#...#','#...#','#...#','.#.#.','..#..'],W:['#...#','#...#','#.#.#','##.##','#...#'],Y:['#...#','.#.#.','..#..','..#..','..#..']};
-const CCTITLE={transport:'TRANSPORT CONTROL',security:'SECURITY OPERATIONS',military:'DEFENCE OPERATIONS',network:'NETWORK OPERATIONS',business:'BUSINESS INTELLIGENCE'};
+const CCTITLE={transport:'TRANSPORT CONTROL',security:'SECURITY OPERATIONS',military:'DEFENCE OPERATIONS',network:'NETWORK OPERATIONS',business:'BUSINESS INTELLIGENCE',cctv:'CCTV SURVEILLANCE',scada:'PLANT CONTROL',energy:'POWER GRID',weather:'WEATHER WATCH'};
 /* wall picture: x across from the left edge, y down from the top edge (metres). g = size of one visible picture dot (follows the pixel pitch) */
 function ccWallContent(a,w,h,yb,z0,seed,theme,g){
  const P=CCPAL,hs=k=>hsh(seed,k)/1000,zl=k=>z0+0.0015*k;g=g||0;
@@ -1771,6 +1772,41 @@ function ccWallContent(a,w,h,yb,z0,seed,theme,g){
   const t1=Hr*0.4,t2=Hr*0.28,gp=m;bars(rx0,y0,Wr,t1,14,1,P.cy,P.blue);
   {const gy=y0+t1+gp;card(rx0,gy,Wr,t2,1);for(let i=0;i<3;i++){const yy=gy+0.04+i*(t2-0.06)/3,v=0.35+hs(i+30)*0.55;R(rx0+0.04,yy,rx1-0.04,yy+(t2-0.06)/3-0.03,3,P.card2);R(rx0+0.04,yy,rx0+0.04+(Wr-0.08)*v,yy+(t2-0.06)/3-0.03,4,v>0.8?P.am:P.gr)}}
   rowsTile(rx0,y0+t1+t2+2*gp,Wr,y1-(y0+t1+t2+2*gp),Math.max(2,Math.round((y1-(y0+t1+t2+2*gp))/0.075)),1)}
+  else if(th0==='cctv'){
+   const bx0=Mx0,bx1=rx1,gc=clamp(Math.round((bx1-bx0)/1.3),3,8),gr=clamp(Math.round(Hr/((bx1-bx0)/gc*0.5625)),2,5),gp=m*0.6,tw=(bx1-bx0-(gc-1)*gp)/gc,tt=(Hr-(gr-1)*gp)/gr,al=Math.floor(hs(5)*gc*gr);
+   for(let r=0;r<gr;r++)for(let c2=0;c2<gc;c2++){const k=r*gc+c2,x=bx0+c2*(tw+gp),y=y0+r*(tt+gp),e=Math.min(0.012,tw*0.015),sc=k%4;
+    R(x,y,x+tw,y+tt,1,k===al?P.am:P.ln);R(x+e,y+e,x+tw-e,y+tt-e,2,'#dfe9f5');
+    if(sc===0){R(x+e,y+tt*0.62,x+tw-e,y+tt-e,3,'#c6d3e3');const vx=x+tw/2,vy=y+tt*0.45;L(x+e,y+tt-e,vx-tw*0.06,vy,0.006,4,'#a9bad0');L(x+tw-e,y+tt-e,vx+tw*0.06,vy,0.006,4,'#a9bad0');L(x+e,y+e,vx-tw*0.06,vy,0.006,4,'#c0cfe2');L(x+tw-e,y+e,vx+tw*0.06,vy,0.006,4,'#c0cfe2');R(vx-tw*0.06,vy-tt*0.08,vx+tw*0.06,vy+tt*0.1,4,'#b4c5d9')}
+    else if(sc===1){R(x+e,y+tt*0.35,x+tw-e,y+tt-e,3,'#cdd8e5');for(let i=0;i<5;i++)L(x+tw*(0.12+i*0.19),y+tt*0.45,x+tw*(0.08+i*0.2),y+tt*0.95,0.006,4,'#ffffff');for(let i=0;i<2;i++){const q=x+tw*(0.2+hs(k*3+i)*0.5);R(q,y+tt*0.55,q+tw*0.22,y+tt*0.75,5,[P.blue,P.rd,P.gr,P.am][(k+i)%4]);R(q+tw*0.03,y+tt*0.5,q+tw*0.19,y+tt*0.58,6,'#eaf1f8')}}
+    else if(sc===2){R(x+e,y+tt*0.6,x+tw-e,y+tt-e,3,'#c6d3e3');R(x+tw*0.1,y+tt*0.15,x+tw*0.9,y+tt*0.55,4,'#e9f0f8');for(let i=0;i<3;i++){const px=x+tw*(0.2+hs(k*7+i)*0.6),py=y+tt*(0.45+hs(k*5+i)*0.12);R(px-tw*0.03,py,px+tw*0.03,py+tt*0.3,6,i%2?P.blue:P.navy);R(px-tw*0.02,py-tt*0.09,px+tw*0.02,py,7,'#e0b896')}}
+    else{R(x+e,y+tt*0.55,x+tw-e,y+tt-e,3,'#bcd3c3');for(let i=0;i<9;i++)L(x+tw*(0.08+i*0.105),y+tt*0.3,x+tw*(0.08+i*0.105),y+tt*0.85,0.005,4,'#8fa3b8');L(x+e,y+tt*0.3,x+tw-e,y+tt*0.3,0.006,4,'#8fa3b8');L(x+e,y+tt*0.85,x+tw-e,y+tt*0.85,0.006,4,'#8fa3b8');R(x+tw*0.6,y+tt*0.1,x+tw*0.9,y+tt*0.3,5,'#b4c5d9')}
+    R(x+e,y+tt*0.86,x+tw-e,y+tt-e,8,P.navy);dot(x+tw*0.06,y+tt*0.1,Math.min(0.014,tt*0.03),P.rd,9);T('CAM '+String(k+1).padStart(2,'0'),x+tw*0.1,y+tt*0.07,Math.max(0.004,tt*0.012),9,P.mut,tt*0.12);
+    T('12:04:'+String(10+k%50),x+tw*0.04,y+tt*0.885,Math.max(0.004,tt*0.012),9,'#ffffff',tt*0.1);if(k===al){Tri([x+tw-e-tw*0.14,y+e],[x+tw-e,y+e],[x+tw-e,y+e+tw*0.14],9,P.rd)}}}
+  else if(th0==='scada'){
+   card(Mx0,My0,mw,mh,1,'#eef4fb');const pw=Math.max(0.03,h*0.02),tw2=mw*0.14,th2=mh*0.4,ty=My0+mh*0.1,xs=[0.07,0.31,0.55,0.79].map(f=>Mx0+mw*f),py=My0+mh*0.66;
+   L(Mx0+mw*0.04,py,Mx1-mw*0.04,py,pw,2,'#b9cbe2');
+   xs.forEach((x,i)=>{const fl=0.35+hs(i+3)*0.55;R(x,ty,x+tw2,ty+th2,2,'#ffffff');R(x,ty,x+0.01,ty+th2,3,P.mut);R(x+tw2-0.01,ty,x+tw2,ty+th2,3,P.mut);R(x+0.01,ty+th2*(1-fl),x+tw2-0.01,ty+th2,3,i%2?P.cy:P.blue);R(x,ty,x+tw2,ty+0.012,4,P.mut);
+    L(x+tw2/2,ty+th2,x+tw2/2,py,pw*0.8,2,'#b9cbe2');const vy=ty+th2+(py-ty-th2)*0.5,s=Math.max(0.03,h*0.022);Tri([x+tw2/2-s,vy-s],[x+tw2/2+s,vy-s],[x+tw2/2,vy],4,i%3===1?P.rd:P.gr);Tri([x+tw2/2-s,vy+s],[x+tw2/2+s,vy+s],[x+tw2/2,vy],4,i%3===1?P.rd:P.gr);
+    const gx=x+tw2/2,gy=My0+mh*0.84,gr2=Math.min(mw*0.07,mh*0.11);O(gx,gy,gr2,0.012,3,P.mut,24);O(gx,gy,gr2,0.012,4,i%2?P.am:P.gr,10,3.14,3.14+3.14*(0.3+hs(i+9)*0.6));const an=3.14+3.14*(0.2+hs(i+12)*0.7);L(gx,gy,gx+gr2*0.8*Math.cos(an),gy+gr2*0.8*Math.sin(an),0.01,5,P.navy)});
+   O(Mx0+mw*0.5,py,Math.max(0.05,h*0.035),0.012,5,P.navy,18);R(Mx0+mw*0.5-0.03,py-0.012,Mx0+mw*0.5+0.03,py+0.012,6,P.navy);
+   rowsTile(rx0,y0,Wr,Hr*0.5,Math.max(3,Math.round(Hr*0.5/0.075)),1);
+   {const fy=y0+Hr*0.5+m;card(rx0,fy,Wr,y1-fy,1);for(let q=0;q<3;q++){let px=rx0+0.03,pyy=fy+(y1-fy)*(0.3+q*0.2);for(let i=1;i<=8;i++){const qx=rx0+0.03+(Wr-0.06)*i/8,qy=fy+(y1-fy)*(0.2+q*0.2+hs(i*3+q*7)*0.18);L(px,pyy,qx,qy,0.009,3,[P.blue,P.gr,P.am][q]);px=qx;pyy=qy}}}}
+  else if(th0==='energy'){
+   card(Mx0,My0,mw,mh,1,'#eef4fb');const by=[My0+mh*0.2,My0+mh*0.52,My0+mh*0.84],s=Math.max(0.035,h*0.026);
+   by.forEach(yy=>L(Mx0+0.08,yy,Mx1-0.08,yy,0.014,2,P.navy));
+   for(let b=0;b<3;b++)for(let j=0;j<5;j++){const x=Mx0+mw*(0.12+j*0.19),yy=by[b],st=hs(b*9+j)>0.88?P.rd:hs(b*9+j)>0.7?P.am:P.gr;R(x-s,yy-s,x+s,yy+s,4,P.navy);R(x-s*0.5,yy-s*0.5,x+s*0.5,yy+s*0.5,5,st);
+    if(b<2&&j%2===b%2){const mid=(yy+by[b+1])/2;L(x,yy+s,x,by[b+1]-s,0.008,3,P.mut);O(x,mid-s*0.7,s*0.9,0.008,5,P.blue,16);O(x,mid+s*0.7,s*0.9,0.008,5,P.blue,16)}
+    else if(b===2){L(x,yy,x,yy-mh*0.1,0.007,3,P.mut);const lv=0.3+hs(j+40)*0.6;R(x-0.03,yy+s*1.3,x+0.03,yy+s*1.3+mh*0.08*lv,5,P.cy)}}
+   const t1=Hr*0.4,gp=m;bars(rx0,y0,Wr,t1,14,1,P.am,P.blue);
+   {const dy=y0+t1+gp,dh=Hr*0.34;card(rx0,dy,Wr,dh,1);const cx=rx0+Wr/2,cy=dy+dh/2,r=Math.min(Wr,dh)*0.32;let a0=-1.57;[0.34,0.26,0.22,0.18].forEach((fr,i)=>{O(cx,cy,r,Math.max(0.03,r*0.35),3,[P.am,P.gr,P.blue,P.tl][i],10,a0,a0+6.283*fr-0.05);a0+=6.283*fr})}
+   {const ry=y0+t1+Hr*0.34+2*gp;rowsTile(rx0,ry,Wr,y1-ry,Math.max(2,Math.round((y1-ry)/0.075)),1)}}
+  else if(th0==='weather'){
+   card(Mx0,My0,mw,mh,1,'#e6f0fa');const s=Math.max(0.05,h*0.034);
+   for(let i=0;i<6;i++){let px=Mx0+0.02,py=My0+mh*(0.12+i*0.15);for(let q=1;q<=10;q++){const x=Mx0+0.02+(mw-0.04)*q/10,y=My0+mh*(0.12+i*0.15)+Math.sin(q*0.7+i*0.9+seed)*mh*0.07;L(px,py,x,y,0.005,3,'#c4d6ea');px=x;py=y}}
+   for(let c3=0;c3<3;c3++){const cx=Mx0+mw*(0.2+c3*0.3+hs(c3+4)*0.08),cy=My0+mh*(0.35+hs(c3+8)*0.3),rr=mh*(0.22+hs(c3+2)*0.1);
+    for(let x=-rr;x<=rr;x+=s)for(let y=-rr;y<=rr;y+=s){const d=Math.hypot(x,y)/rr+(hs(Math.round(x*50)+Math.round(y*50)+c3*7)-0.5)*0.35;if(d<1){const col=d<0.3?'#f08a7a':d<0.55?'#f3d36b':d<0.8?'#7fd49a':'#bfe8c9';R(cx+x,cy+y,cx+x+s*0.94,cy+y+s*0.94,5,col)}}}
+   for(let i=0;i<7;i++){const x=Mx0+mw*(0.08+hs(i+20)*0.84),y=My0+mh*(0.1+hs(i+30)*0.8),an=hs(i+40)*6.28;L(x,y,x+0.16*Math.cos(an),y+0.16*Math.sin(an),0.009,7,P.navy);dot(x,y,0.012,P.navy,8)}
+   const t1=Hr*0.45,gp=m;bars(rx0,y0,Wr,t1,7,1,P.blue,P.cy);rowsTile(rx0,y0+t1+gp,Wr,y1-(y0+t1+gp),Math.max(3,Math.round((y1-(y0+t1+gp))/0.075)),1)}
  else{
   const kh=mh*0.28,kw=(mw-3*m)/4;
   for(let i=0;i<4;i++){const x=Mx0+i*(kw+m);card(x,My0,kw,kh,1);R(x+0.03,My0+0.03,x+0.03+kw*0.4,My0+0.05,3,P.mut);R(x+0.03,My0+kh*0.35,x+0.03+kw*0.6,My0+kh*0.65,3,P.navy);R(x+kw-0.1,My0+kh*0.75,x+kw-0.03,My0+kh*0.88,3,i%3?P.gr:P.rd);L(x+0.03,My0+kh*0.85,x+kw*0.55,My0+kh*0.78,0.008,3,P.cy)}
@@ -1898,7 +1934,7 @@ ccMerge(I18N.en,{
   recLcd:'Recommended: LCD videowall. At this size it gives sharp text at a lower cost.',recLed:'Recommended: LED wall. The wall is wide, so LED gives one seamless picture.',
   setLcd:'You chose an LCD videowall.',setLed:'You chose an LED wall.',
   bezel:'Bezel (gap between panels)',bezelNote:'55″ panels, Full HD each. A thinner bezel means a cleaner picture and a higher price.',brands:'Brands we sell',
-  lbrand:'LED brand',ltype:'LED type',pitch:'Pixel pitch',pitchNote:'16:9 cabinets. Smaller pitch is sharper and costs more: the picture on the wall changes with the pitch (preview is enlarged so you can see it). The star marks the pitch that suits your closest operator.',theme:'Display content',th:{transport:'Transport',security:'Security',military:'Military',network:'Network',business:'Business'},
+  lbrand:'LED brand',ltype:'LED type',pitch:'Pixel pitch',pitchNote:'16:9 cabinets. Smaller pitch is sharper and costs more: the picture on the wall changes with the pitch (preview is enlarged so you can see it). The star marks the pitch that suits your closest operator.',theme:'Display content',th:{transport:'Transport',security:'Security',cctv:'CCTV',military:'Military',network:'Network',business:'Business',scada:'Industrial',energy:'Power grid',weather:'Weather'},
   wsize:'Wall size',cols:'Panels across',rows:'Panels high',colsL:'Cabinets across',rowsL:'Cabinets high',auto:'Auto size',
   in:'Signal sources',ifp:'Interactive boards (MAXHUB XBoard V7)',ifpS:'Board size',cam:'Cameras',dash:'Online dashboards',ipc:'CCTV streams (RTSP / RTMP)',
   inNote:'Operator desk PCs are always included. Network sources (dashboards, CCTV streams) change the video processor.',
@@ -1932,7 +1968,7 @@ ccMerge(I18N.id,{
   recLcd:'Rekomendasi: LCD videowall. Di ukuran ini teksnya tajam dengan biaya lebih rendah.',recLed:'Rekomendasi: LED wall. Dindingnya lebar, jadi LED memberi satu gambar tanpa sambungan.',
   setLcd:'Anda memilih LCD videowall.',setLed:'Anda memilih LED wall.',
   bezel:'Bezel (jarak antar panel)',bezelNote:'Panel 55″, masing-masing Full HD. Bezel lebih tipis = gambar lebih bersih, harga lebih tinggi.',brands:'Brand yang kami jual',
-  lbrand:'Brand LED',ltype:'Tipe LED',pitch:'Pixel pitch',pitchNote:'Cabinet 16:9. Pitch lebih kecil lebih tajam dan lebih mahal: gambar di dinding ikut berubah sesuai pitch (preview diperbesar agar terlihat). Bintang menandai pitch yang cocok untuk operator terdekat.',theme:'Isi layar',th:{transport:'Transportasi',security:'Keamanan',military:'Militer',network:'Jaringan',business:'Bisnis'},
+  lbrand:'Brand LED',ltype:'Tipe LED',pitch:'Pixel pitch',pitchNote:'Cabinet 16:9. Pitch lebih kecil lebih tajam dan lebih mahal: gambar di dinding ikut berubah sesuai pitch (preview diperbesar agar terlihat). Bintang menandai pitch yang cocok untuk operator terdekat.',theme:'Isi layar',th:{transport:'Transportasi',security:'Keamanan',cctv:'CCTV',military:'Militer',network:'Jaringan',business:'Bisnis',scada:'Industri',energy:'Jaringan listrik',weather:'Cuaca'},
   wsize:'Ukuran wall',cols:'Panel ke samping',rows:'Panel ke atas',colsL:'Cabinet ke samping',rowsL:'Cabinet ke atas',auto:'Ukuran otomatis',
   in:'Sumber sinyal',ifp:'Interactive board (MAXHUB XBoard V7)',ifpS:'Ukuran board',cam:'Kamera',dash:'Dashboard online',ipc:'Stream CCTV (RTSP / RTMP)',
   inNote:'PC meja operator selalu termasuk. Sumber network (dashboard, stream CCTV) mengubah video processor.',
@@ -1962,7 +1998,7 @@ function ccDispHtml(){const K=M.cc,c=S.cc,w=K.wall;
  if(K.kind==='lcd')h+=ccGh(t('cc.bezel')).replace('class="gh"','class="gh" style="margin-top:4px"')+ccSeg('bezel',CCW.bezels.map(b=>[b,b+' mm']),c.bezel)+ccNote(t('cc.bezelNote'))+ccBrands(CCW.brands);
  else h+=ccGh(t('cc.lbrand'))+ccSeg('lbrand',[['absen','Absen'],['unilumin','Unilumin'],['maxhub','MAXHUB']],c.lbrand)+ccGh(t('cc.ltype'))+ccSeg('ltype',[['SMD','SMD'],['COB','COB']],c.ltype)+
   ccGh(t('cc.pitch'))+ccSeg('pitch',ccPitches().map(p=>[p.k,p.k+(p.k===K.pitchRec?' ★':'')]),K.pitch)+ccNote(t('cc.pitchNote'));
- h+=ccGh(t('cc.theme'))+ccSeg('theme',['transport','security','military','network','business'].map(k=>[k,t('cc.th.'+k)]),c.theme||'transport')+ccGh(t('cc.wsize'))+ccRange('cols',t(K.kind==='lcd'?'cc.cols':'cc.colsL'),w.maxC,w.cols)+ccRange('rows',t(K.kind==='lcd'?'cc.rows':'cc.rowsL'),w.maxR,w.rows)+`<button class="btn sec" data-ccb="wallauto:1" style="margin-top:6px">${t('cc.auto')}</button>`;
+ h+=ccGh(t('cc.theme'))+ccSeg('theme',['transport','security','cctv','military','network','business','scada','energy','weather'].map(k=>[k,t('cc.th.'+k)]),c.theme||'transport')+ccGh(t('cc.wsize'))+ccRange('cols',t(K.kind==='lcd'?'cc.cols':'cc.colsL'),w.maxC,w.cols)+ccRange('rows',t(K.kind==='lcd'?'cc.rows':'cc.rowsL'),w.maxR,w.rows)+`<button class="btn sec" data-ccb="wallauto:1" style="margin-top:6px">${t('cc.auto')}</button>`;
  return h}
 function ccProcHtml(){const K=M.cc,c=S.cc;
  if(K.kind==='led')return ccNote(t('cc.vpLed'));
@@ -1996,7 +2032,7 @@ function ccRightHead(){const K=M.cc,w=K.wall,c=K.cnt,r=K.runs,V=K.vp,resN=w.rx>=
  h+=`</section><section class="card"><h3>${t('cc.flow')}</h3>`+metric(t('cc.m.in'),c.dash+c.ipc?t('cc.mVal.inNet',{n:c.local,s:c.dash+c.ipc}):t('cc.mVal.inVal',{n:c.local}))+
   metric(t('cc.m.proc'),V.name+(V.cnt>1?' × '+V.cnt:''))+metric(t('cc.m.out'),K.kind==='lcd'?t('cc.mVal.outLcd',{n:c.out}):t('cc.mVal.outLed',{n:V.ports}))+
   metric(t('cc.m.cab'),t('cc.mVal.cab',{a:r.inShort+r.outShort,b:r.inExt+r.outExt}))+`<div class="note" style="margin-top:4px">${t('cc.mVal.cabLong',{l:Math.round(r.longest)})}</div></section>`;
- h+=`<section class="card"><h3>${t('cc.wiring')} <small style="font-weight:500;color:var(--muted)">· ${t(S.cc.raised?'cc.wRaised':'cc.wCeil')}</small></h3>`+['hdmi','ext',K.kind==='led'?'eth':null,c.dash+c.ipc>0?'net':null,'ctl'].filter(Boolean).map(k=>`<div class="m"><div class="t"><span><i style="display:inline-block;width:18px;height:3px;border-radius:2px;background:${CCWC[k]};margin-right:8px;vertical-align:middle"></i>${t('cc.wt.'+k)}</span><b>${k==='hdmi'?r.inShort+r.outShort:k==='ext'?r.inExt+r.outExt:k==='eth'?V.ports:1}</b></div></div>`).join('')+`<button class="btn sec" data-act="wiring" style="margin-top:8px">${S.cc.wiring?t('cc.wHide'):t('cc.wShow')}</button></section>`;
+ h+=`<section class="card"><h3>${t('cc.wiring')} <small style="font-weight:500;color:var(--muted)">· ${t(S.cc.raised?'cc.wRaised':'cc.wCeil')}</small></h3>`+['hdmi','ext',K.kind==='led'?'eth':null,c.dash+c.ipc>0?'net':null,'ctl'].filter(Boolean).map(k=>`<div class="m"><div class="t"><span><i style="display:inline-block;width:18px;height:3px;border-radius:2px;background:${CCWC[k]};margin-right:8px;vertical-align:middle"></i>${t('cc.wt.'+k)}</span><b>${k==='hdmi'?r.inShort+r.outShort:k==='ext'?r.inExt+r.outExt:k==='eth'?V.ports:1}</b></div></div>`).join('')+`<button class="btn sec" data-act="wiring" style="margin-top:8px">${S.cc.wiring?t('cc.wHide'):t('cc.wShow')}</button><button class="btn" data-act="sld" style="margin-top:8px">${sl('btn')}</button></section>`;
  return h}
 
 /* ---- wiring overlay: cable routes drawn on the label layer, colour coded by type ---- */
@@ -2056,8 +2092,124 @@ function ccPdfD(m){const K=m.cc,w=K.wall,c=S.cc,r=K.runs,res=w.rx+' x '+w.ry+' p
   ['Operator view.',`Operator desks sit in curved rows facing the wall; the closest operator is ${K.near.toFixed(1)} m away.`],['Supervisor.','The supervisor desk carries the wall-control touch panel, so the wall layout is controlled from the top of the room.'],
   ['Signal room.','The video processor sits in a dedicated room behind the wall; operator desk signals are shown on the wall.']];
  return{meet:true,sp:t('space.command'),sc:t('sc.'+S.scenario+'.n'),lay:t('layout.cc'),plat:'',W:S.W,L:S.L,H:S.H,people:S.people,seats:m.seats.length,far:K.far,pct:{},has:{},min:null,rec:null,ifp:null,disp:ccKindText(),
-  bom:m.bom.map(x=>({g:t('groups.'+x.g),name:x.name,q:x.q})),tips:m.tips.slice(),warn:m.warn.slice(),hl,extra,mount:null,needs:ccNeeds(),ref:refCode(),link:designLink(),
+  sld:ccSld(),bom:m.bom.map(x=>({g:t('groups.'+x.g),name:x.name,q:x.q})),tips:m.tips.slice(),warn:m.warn.slice(),hl,extra,mount:null,needs:ccNeeds(),ref:refCode(),link:designLink(),
   brief:[['Needed',BRIEF.when&&t('ld.w.'+BRIEF.when)],['Rooms',BRIEF.rooms&&t('ld.r.'+BRIEF.rooms)],['Buyer',BRIEF.buyer&&t('ld.b.'+BRIEF.buyer)]].filter(x=>x[1])}}
+/* ---- single-line diagram: every product, the port used on it and the cable between ports ---- */
+const SLT={en:{btn:'Single-line diagram and ports',chip:'Single-line',title:'Single-line diagram and port connections',sub:'How every product connects: the signal path from the sources to the wall, with the port used on each product.',
+ hSrc:'Sources',hIn:'Input cabling',hProc:'Video processing',hOut:'Output cabling',hDisp:'Display',hCtl:'Control',
+ ops:'Operator workstations',opsD:'{n} operator desks + 1 supervisor, {m} monitor(s) each',ifp:'Interactive panel',cam:'Room / PTZ camera',dash:'Dashboard PCs',ipc:'CCTV / IP streams',ipcD:'IP cameras and NVR streams on the network',
+ sw:'Network switch',swD:'Managed gigabit switch, supplied by the customer IT team',hdmi:'HDMI cable',hdmiD:'Direct run, up to 10 m, no extender',ext:'Cat6 HDMI extender pair',extD:'TX at the source, RX in the signal room, Cat6 up to 70 m',
+ dec:'Decoder PC',decD:'Turns IP streams into HDMI for the wall processor',tpD:'On the supervisor desk',cp:'control processor',cpD:'Runs the wall control program',lcd:'LCD videowall',led:'LED wall',
+ direct:'direct cable',toExt:'via Cat6 extender',perPanel:'1 per panel',spare:'Spare',inCards:'Input cards ×{n} (4 HDMI each)',outCards:'Output cards ×{n} (4 HDMI each)',img:'Image cards ×{n} (4 outputs each)',cap:'Capture cards ×{n} (4 HDMI in each)',sqx:'Stream decoder cards ×{n}',nIn:'Input cards ×{n}',nOut:'Sending cards ×{n}',allin:'All-in-one unit, {n}',
+ panels:'{n} panels, 55-inch, {b} mm bezel',cabs:'{n} cabinets ({c} × {r}), {l}',size:'{w} × {h} m, {x} × {y} px',lanIn:'LAN IN',lanOut:'LAN OUT',ctlIn:'LAN / RS-232 control IN',ctlOut:'LAN / RS-232 control OUT',poe:'LAN (PoE) OUT',
+ tbl:'Port list per product',th:['Product','Qty','Input ports','Output ports','Cabling'],note:'Port counts follow the design above. Product port details are typical published figures and are confirmed in the final quotation.',close:'Close',pdfT:'Single-line diagram and port connections',
+ cabOps:'HDMI direct up to 10 m ({s}); Cat6 extender above 10 m ({e})',cabNet:'Cat6 / Ethernet to the switch',cabH:'HDMI cable',cabX:'Cat6 between TX and RX, up to 70 m',cabLed:'Cat6 Ethernet to the LED cabinets, loop cabling',cabCtl:'Ethernet and RS-232 control cables'},
+ id:{btn:'Single-line diagram dan port',chip:'Single-line',title:'Single-line diagram dan koneksi port',sub:'Cara semua produk tersambung: jalur sinyal dari sumber ke wall, lengkap dengan port yang dipakai di tiap produk.',
+ hSrc:'Sumber',hIn:'Kabel masuk',hProc:'Pemrosesan video',hOut:'Kabel keluar',hDisp:'Display',hCtl:'Kontrol',
+ ops:'Workstation operator',opsD:'{n} meja operator + 1 supervisor, {m} monitor per meja',ifp:'Layar interaktif',cam:'Kamera ruangan / PTZ',dash:'PC dashboard',ipc:'CCTV / stream IP',ipcD:'Kamera IP dan stream NVR lewat jaringan',
+ sw:'Switch jaringan',swD:'Gigabit managed switch, disediakan tim IT customer',hdmi:'Kabel HDMI',hdmiD:'Langsung, sampai 10 m, tanpa extender',ext:'Pasangan extender HDMI Cat6',extD:'TX di sumber, RX di ruang sinyal, Cat6 sampai 70 m',
+ dec:'PC decoder',decD:'Mengubah stream IP jadi HDMI untuk prosesor wall',tpD:'Di meja supervisor',cp:'control processor',cpD:'Menjalankan program kontrol wall',lcd:'Videowall LCD',led:'Dinding LED',
+ direct:'kabel langsung',toExt:'lewat extender Cat6',perPanel:'1 per panel',spare:'Cadangan',inCards:'Kartu input ×{n} (4 HDMI per kartu)',outCards:'Kartu output ×{n} (4 HDMI per kartu)',img:'Kartu image ×{n} (4 output per kartu)',cap:'Kartu capture ×{n} (4 HDMI in per kartu)',sqx:'Kartu decoder stream ×{n}',nIn:'Kartu input ×{n}',nOut:'Kartu sending ×{n}',allin:'Unit all-in-one, {n}',
+ panels:'{n} panel, 55 inci, bezel {b} mm',cabs:'{n} cabinet ({c} × {r}), {l}',size:'{w} × {h} m, {x} × {y} px',lanIn:'LAN IN',lanOut:'LAN OUT',ctlIn:'Kontrol LAN / RS-232 IN',ctlOut:'Kontrol LAN / RS-232 OUT',poe:'LAN (PoE) OUT',
+ tbl:'Daftar port per produk',th:['Produk','Jml','Port masuk','Port keluar','Kabel'],note:'Jumlah port mengikuti desain di atas. Detail port produk adalah angka umum dari spesifikasi yang dipublikasikan dan dikonfirmasi di quotation final.',close:'Tutup',pdfT:'Single-line diagram dan koneksi port',
+ cabOps:'HDMI langsung sampai 10 m ({s}); extender Cat6 di atas 10 m ({e})',cabNet:'Cat6 / Ethernet ke switch',cabH:'Kabel HDMI',cabX:'Cat6 antara TX dan RX, sampai 70 m',cabLed:'Ethernet Cat6 ke cabinet LED, loop cabling',cabCtl:'Kabel kontrol Ethernet dan RS-232'}};
+const sl=(k,o)=>{let s=(SLT[S.lang]||SLT.en)[k];if(s==null)s=SLT.en[k];if(o)for(const q in o)s=s.split('{'+q+'}').join(o[q]);return s};
+function ccSld(){
+ const K=M.cc,c=S.cc,w=K.wall,V=K.vp,r=K.runs,rg=K.rg,cn=K.cnt,net=c.dash+c.ipc,ex=c.ctrl==='extron',lcd=K.kind==='lcd',nv=V.path==='novastar',win=V.path==='windows';
+ const items=[],links=[],P={},rows=[],X={s:0,i:240,p:430,o:690,d:860},WD={s:200,i:150,p:220,o:130,d:180},FT=15,FD=12.5,FP=13,gap={};
+ const box=(id,col,y,title,desc,ports,acc)=>{const x=X[col],wd=WD[col],tl=pdfWrap(title,wd-22,true,FT),dl=[];desc.filter(Boolean).forEach(s=>pdfWrap(s,wd-22,false,FD).forEach(l=>dl.push(l)));
+  let h=10+tl.length*18;const th=h;if(dl.length)h+=dl.length*15+4;h+=4;let py=y+h;
+  const pr=ports.filter(Boolean).map(p=>{const wl=pdfWrap(p.txt,wd-32,false,FP),hh=Math.max(24,wl.length*16+8),o=Object.assign({},p,{wl,y:py+hh/2,hh});py+=hh;return o});
+  h=py-y+3;items.push({k:'box',x,y,w:wd,h,th,tl,dl,acc,ports:pr});pr.forEach(p=>{P[p.id]={x:p.side==='r'?x+wd:x,y:p.y}});return y+h};
+ const link=(a,b,ty,lab,o)=>{o=o||{};const A=P[a],B=P[b];if(!A||!B)return;const g=o.g||a+b;gap[g]=(gap[g]||0)+1;const off=((gap[g]-1)%5-2)*7;let pts;
+  if(o.via!=null)pts=[[A.x,A.y],[A.x+16,A.y],[A.x+16,o.via],[B.x-16,o.via],[B.x-16,B.y],[B.x,B.y]];else{const mx=(A.x+B.x)/2+off;pts=[[A.x,A.y],[mx,A.y],[mx,B.y],[B.x,B.y]]}
+  links.push({pts,ty,lab,lx:A.x+7,ly:A.y-6})};
+ /* sources */
+ let y=40;const src=(id,title,desc,g,ty)=>{const pp=[];if(g.s>0)pp.push({id:id+'_s',side:'r',ty:'hdmi',txt:`HDMI OUT ×${g.s} (${sl('direct')})`});if(g.e>0)pp.push({id:id+'_e',side:'r',ty:'ext',txt:`HDMI OUT ×${g.e} (${sl('toExt')})`});return box(id,'s',y,title,desc,pp,'#2f7fe8')+14};
+ y=src('ops',sl('ops'),[sl('opsD',{n:S.people,m:c.mon})],rg.desk);
+ if(c.ifpN)y=src('ifp',sl('ifp')+' ×'+c.ifpN,['Teachmint XBoard V7 '+c.ifpS+'"'],rg.ifp);
+ if(c.cams)y=src('cam',sl('cam')+' ×'+c.cams,[],rg.cam);
+ if(c.dash)y=box('dash','s',y,sl('dash')+' ×'+c.dash,[],[{id:'dash_o',side:'r',ty:'net',txt:'LAN RJ45 ×'+c.dash}],'#2f7fe8')+14;
+ if(c.ipc)y=box('ipc','s',y,sl('ipc')+' ×'+c.ipc,[sl('ipcD')],[{id:'ipc_o',side:'r',ty:'net',txt:'LAN RJ45 ('+sl('lanOut')+')'}],'#2f7fe8')+14;
+ const bS=y;
+ /* input cabling */
+ y=40;const inS=r.inShort,inE=r.inExt;
+ if(inS>0)y=box('hin','i',y,sl('hdmi')+' ×'+inS,[sl('hdmiD')],[{id:'hin_i',side:'l',ty:'hdmi',txt:'HDMI IN ×'+inS},{id:'hin_o',side:'r',ty:'hdmi',txt:'HDMI OUT ×'+inS}],'#ff9f1a')+14;
+ if(inE>0)y=box('xin','i',y,sl('ext')+' ×'+inE,[sl('extD')],[{id:'xin_i',side:'l',ty:'ext',txt:'HDMI IN (TX) ×'+inE},{id:'xin_o',side:'r',ty:'ext',txt:'HDMI OUT (RX) ×'+inE}],'#ff9f1a')+14;
+ if(net>0)y=box('sw','i',y,sl('sw'),[sl('swD')],[{id:'sw_i',side:'l',ty:'net',txt:sl('lanIn')+' (dashboards, CCTV)'},{id:'sw_o',side:'r',ty:'net',txt:sl('lanOut')+' (1GbE)'}],'#3ddc84')+14;
+ if(nv&&V.pcs)y=box('dec','i',y,sl('dec')+' ×'+V.pcs,[sl('decD')],[{id:'dec_i',side:'l',ty:'net',txt:sl('lanIn')+' ×'+V.pcs},{id:'dec_o',side:'r',ty:'hdmi',txt:'HDMI OUT ×'+V.pcs*2}],'#3ddc84')+14;
+ const bI=y;
+ /* video processor */
+ let pd=[],pin=V.in;
+ if(V.path==='chassis')pd=[sl('inCards',{n:V.inCards}),sl('outCards',{n:V.outCards}),sl('spare')+': '+V.spareIn+' in / '+V.spareOut+' out'];
+ else if(win)pd=[sl('img',{n:V.outC}),sl('cap',{n:V.capC}),V.sqx?sl('sqx',{n:V.sqx}):null];
+ else pd=V.inCards?[sl('nIn',{n:V.inCards}),sl('nOut',{n:V.outCards})]:[sl('allin',{n:V.cap})];
+ y=box('proc','p',40,V.name+(V.cnt>1?' ×'+V.cnt:''),pd,[{id:'p_h',side:'l',ty:'hdmi',txt:(nv?'HDMI / DP IN ×':'HDMI IN ×')+pin},win&&net>0?{id:'p_l',side:'l',ty:'net',txt:sl('lanIn')+' (IP streams, dashboards)'}:null,{id:'p_c',side:'l',ty:'ctl',txt:sl('ctlIn')},
+  lcd?{id:'p_o',side:'r',ty:'hdmi',txt:'HDMI OUT ×'+cn.out}:{id:'p_o',side:'r',ty:'eth',txt:'RJ45 ETHERNET OUT ×'+V.ports+' (1GbE)'}],'#0e1830')+14;
+ const bP=y;
+ /* output cabling (LCD wall: one HDMI per panel) */
+ y=40;if(lcd){if(r.outShort>0)y=box('hout','o',y,sl('hdmi')+' ×'+r.outShort,[sl('hdmiD')],[{id:'hout_i',side:'l',ty:'hdmi',txt:'HDMI IN ×'+r.outShort},{id:'hout_o',side:'r',ty:'hdmi',txt:'HDMI OUT ×'+r.outShort}],'#ff9f1a')+14;
+  if(r.outExt>0)y=box('xout','o',y,sl('ext')+' ×'+r.outExt,[sl('extD')],[{id:'xout_i',side:'l',ty:'ext',txt:'HDMI IN (TX) ×'+r.outExt},{id:'xout_o',side:'r',ty:'ext',txt:'HDMI OUT (RX) ×'+r.outExt}],'#ff9f1a')+14}
+ const bO=y;
+ /* display */
+ const tp=c.ltype==='COB'?'COB':'SMD',L0=CCL.brands[c.lbrand],lineName=lcd?'':L0.line[tp]+(c.lbrand==='maxhub'?' '+L0.type[K.pitch]:'');
+ y=lcd?box('disp','d',40,sl('lcd')+' '+w.cols+' × '+w.rows,[sl('panels',{n:w.n,b:c.bezel}),sl('size',{w:w.w.toFixed(1),h:w.h.toFixed(1),x:w.rx,y:w.ry})],[{id:'d_i',side:'l',ty:'hdmi',txt:'HDMI IN ×'+w.n+' ('+sl('perPanel')+')'},{id:'d_c',side:'l',ty:'ctl',txt:'RS-232 / LAN control IN'}],'#14a39a')
+  :box('disp','d',40,sl('led')+' '+ccBrandName(c.lbrand)+' '+K.pitch,[sl('cabs',{n:w.n,c:w.cols,r:w.rows,l:lineName}),sl('size',{w:w.w.toFixed(1),h:w.h.toFixed(1),x:w.rx,y:w.ry})],[{id:'d_i',side:'l',ty:'eth',txt:'RJ45 ×'+V.ports+' (Cat6, 1GbE)'}],'#14a39a');
+ const bD=y+14;
+ /* control row */
+ const cy=Math.max(bS,bI,bP,bO,bD)+30;y=cy;
+ const bt=box('tp','s',cy,(ex?'Extron TLP Pro 1025T':'Crestron TSW-1070'),[sl('tpD')],[{id:'t_o',side:'r',ty:'ctl',txt:sl('poe')}],'#ff6fb5');
+ const bc=box('cp','i',cy,(ex?'Extron ':'Crestron ')+sl('cp'),[sl('cpD')],[{id:'c_i',side:'l',ty:'ctl',txt:sl('lanIn')},{id:'c_o',side:'r',ty:'ctl',txt:sl('ctlOut')}],'#ff6fb5');
+ const via=Math.max(bt,bc)+16,H=via+20;
+ /* cables */
+ const sd=[['ops',rg.desk],['ifp',rg.ifp],['cam',rg.cam]];
+ sd.forEach(([id,g])=>{if(P[id+'_s'])link(id+'_s','hin_i','hdmi','×'+g.s,{g:'s1'});if(P[id+'_e'])link(id+'_e','xin_i','ext','×'+g.e,{g:'s1'})});
+ if(P.hin_o)link('hin_o','p_h','hdmi','×'+inS,{g:'i1'});if(P.xin_o)link('xin_o','p_h','ext','×'+inE,{g:'i1'});
+ if(P.dash_o)link('dash_o','sw_i','net','×'+c.dash,{g:'s1'});if(P.ipc_o)link('ipc_o','sw_i','net','',{g:'s1'});
+ if(nv&&P.dec_i){link('sw_o','dec_i','net','',{g:'i1'});link('dec_o','p_h','hdmi','×'+V.pcs*2,{g:'i1'})}else if(P.p_l)link('sw_o','p_l','net','',{g:'i1'});
+ if(lcd){if(P.hout_i)link('p_o','hout_i','hdmi','×'+r.outShort,{g:'p1'});if(P.xout_i)link('p_o','xout_i','ext','×'+r.outExt,{g:'p1'});
+  if(P.hout_o)link('hout_o','d_i','hdmi','×'+r.outShort,{g:'o1'});if(P.xout_o)link('xout_o','d_i','ext','×'+r.outExt,{g:'o1'})}
+ else link('p_o','d_i','eth','×'+V.ports,{g:'p1'});
+ link('t_o','c_i','ctl','',{g:'c1'});link('c_o','p_c','ctl','',{g:'c2'});if(lcd)link('c_o','d_c','ctl','',{via});
+ /* column headers */
+ const hd=[['s',sl('hSrc')],['i',sl('hIn')],['p',sl('hProc')],['o',lcd?sl('hOut'):''],['d',sl('hDisp')]].filter(x=>x[1]).map(([k,t0])=>({x:X[k],w:WD[k],y:20,txt:t0}));hd.push({x:X.s,w:WD.s,y:cy-12,txt:sl('hCtl')},{x:X.i,w:WD.i,y:cy-12,txt:''});
+ /* port table */
+ const T=(a,b,cc2,d,e)=>rows.push([a,String(b),cc2,d,e]);
+ T(sl('ops'),S.people+1,'-',`HDMI / DP ×${c.mon} per desk (${cn.desk} total)`,sl('cabOps',{s:rg.desk.s,e:rg.desk.e}));
+ if(c.ifpN)T(sl('ifp')+' '+c.ifpS+'"',c.ifpN,'-','HDMI OUT ×1 each',sl('cabOps',{s:rg.ifp.s,e:rg.ifp.e}));
+ if(c.cams)T(sl('cam'),c.cams,'-','HDMI OUT ×1 each',sl('cabOps',{s:rg.cam.s,e:rg.cam.e}));
+ if(c.dash)T(sl('dash'),c.dash,'-','LAN RJ45 ×1 each',sl('cabNet'));
+ if(c.ipc)T(sl('ipc'),c.ipc,'-','LAN (network)',sl('cabNet'));
+ if(net>0)T(sl('sw'),1,sl('lanIn'),sl('lanOut')+' 1GbE',sl('cabNet'));
+ if(nv&&V.pcs)T(sl('dec'),V.pcs,'LAN ×1 each','HDMI OUT ×2 each',sl('cabH'));
+ if(inS>0)T(sl('hdmi'),inS,'HDMI IN','HDMI OUT','HDMI, up to 10 m');
+ if(inE>0)T(sl('ext'),inE,'HDMI IN (TX)','HDMI OUT (RX)',sl('cabX'));
+ T(V.name,V.cnt||1,(nv?'HDMI / DP IN ×':'HDMI IN ×')+pin+(win&&net>0?'; LAN IN':'')+'; '+sl('ctlIn'),lcd?'HDMI OUT ×'+cn.out:'RJ45 ETHERNET OUT ×'+V.ports,pd.filter(Boolean).join('; '));
+ if(lcd){if(r.outShort>0)T(sl('hdmi')+' ('+sl('hOut').toLowerCase()+')',r.outShort,'HDMI IN','HDMI OUT','HDMI, up to 10 m');if(r.outExt>0)T(sl('ext')+' ('+sl('hOut').toLowerCase()+')',r.outExt,'HDMI IN (TX)','HDMI OUT (RX)',sl('cabX'))}
+ T(lcd?sl('lcd')+' '+w.cols+' × '+w.rows:sl('led')+' '+ccBrandName(c.lbrand)+' '+K.pitch,w.n,lcd?'HDMI IN ×1 per panel; RS-232 / LAN':'RJ45 ×'+V.ports,'-',lcd?sl('panels',{n:w.n,b:c.bezel}):sl('cabLed'));
+ T(ex?'Extron TLP Pro 1025T':'Crestron TSW-1070',1,sl('poe').replace('OUT','IN'),sl('poe'),sl('cabCtl'));
+ T((ex?'Extron ':'Crestron ')+sl('cp'),1,sl('lanIn'),sl('ctlOut'),sl('cabCtl'));
+ return{w:1040,h:H,items,links,hd,rows}}
+function ccSldSvg(d){const esc2=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),o=[];
+ o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${d.w} ${d.h}" style="width:100%;min-width:760px;height:auto;display:block;font-family:Helvetica,Arial,sans-serif" role="img">`);
+ d.hd.forEach(h=>{if(!h.txt)return;o.push(`<text x="${h.x}" y="${h.y}" font-size="12" font-weight="700" fill="#1fa971" letter-spacing=".6">${esc2(h.txt.toUpperCase())}</text><line x1="${h.x}" y1="${h.y+6}" x2="${h.x+h.w}" y2="${h.y+6}" stroke="#d5deea"/>`)});
+ d.links.forEach(l=>{const col=CCWC[l.ty],dash=l.ty==='net'||l.ty==='ctl'?' stroke-dasharray="6 4"':'';o.push(`<polyline points="${l.pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"${dash}/>`);
+  if(l.lab)o.push(`<text x="${l.lx}" y="${l.ly}" font-size="11" font-weight="700" fill="#10233f" stroke="#fff" stroke-width="3" paint-order="stroke">${esc2(l.lab)}</text>`)});
+ d.items.forEach(b=>{o.push(`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="7" fill="#fff" stroke="#c3d0e2" stroke-width="1.2"/><path d="M${b.x} ${b.y+7}a7 7 0 0 1 7-7h${b.w-14}a7 7 0 0 1 7 7v${b.th-7}h-${b.w}z" fill="#eef4fb"/><rect x="${b.x}" y="${b.y+3}" width="4" height="${b.h-6}" rx="2" fill="${b.acc}"/>`);
+  b.tl.forEach((s,i)=>o.push(`<text x="${b.x+12}" y="${b.y+19+i*18}" font-size="15" font-weight="700" fill="#0e1830">${esc2(s)}</text>`));
+  b.dl.forEach((s,i)=>o.push(`<text x="${b.x+12}" y="${b.y+b.th+14+i*15}" font-size="12.5" fill="#5d6c82">${esc2(s)}</text>`));
+  b.ports.forEach(p=>{const r=p.side==='r',x=r?b.x+b.w:b.x;o.push(`<line x1="${b.x+6}" y1="${p.y-p.hh/2}" x2="${b.x+b.w-6}" y2="${p.y-p.hh/2}" stroke="#e8eef5"/>`);
+   p.wl.forEach((s,i)=>o.push(`<text x="${r?b.x+b.w-15:b.x+15}" y="${p.y-(p.wl.length-1)*8+i*16+4.5}" font-size="13" fill="#10233f" text-anchor="${r?'end':'start'}">${esc2(s)}</text>`));
+   o.push(`<rect x="${x-5.5}" y="${p.y-5.5}" width="11" height="11" rx="2.5" fill="${CCWC[p.ty]}" stroke="#fff" stroke-width="1.5"/>`)})});
+ o.push('</svg>');return o.join('')}
+function openSld(){const d=ccSld(),K=M.cc,c=S.cc,used=new Set();d.links.forEach(l=>used.add(l.ty));
+ const lg=['hdmi','ext','eth','net','ctl'].filter(k=>used.has(k)).map(k=>`<span style="display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0;font-size:12px"><i style="display:inline-block;width:22px;height:0;border-top:3px ${k==='net'||k==='ctl'?'dashed':'solid'} ${CCWC[k]}"></i>${esc(t('cc.wt.'+k))}</span>`).join('');
+ const th=sl('th'),tb=`<div style="overflow-x:auto"><table class="sldt"><tr>${th.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${d.rows.map(r=>`<tr>${r.map((x,i)=>`<td${i===1?' style="text-align:center"':''}>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+ $('#mb').classList.add('wide');
+ $('#mb').innerHTML=`<h2>${esc(sl('title'))}</h2><div class="note" style="margin-bottom:8px">${esc(sl('sub'))}</div><div style="margin:2px 0 8px">${lg}</div><div style="overflow-x:auto;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fbfdff">${ccSldSvg(d)}</div>
+  <h3 style="margin:16px 0 6px;color:var(--navy);font-size:15px">${esc(sl('tbl'))}</h3>${tb}<div class="note" style="margin-top:8px">${esc(sl('note'))}</div><button class="btn sec" style="margin-top:10px" data-act="closeQ">${esc(sl('close'))}</button>`;
+ $('#modal').classList.add('on')}
+
 /* ---- events ---- */
 const ccParse=v=>/^-?\d+(\.\d+)?$/.test(v)?+v:v==='null'?null:v==='true'?true:v==='false'?false:v;
 document.addEventListener('click',e=>{const el=e.target.closest('[data-ccb]');if(!el||!isCC())return;const i=el.dataset.ccb.indexOf(':'),k=el.dataset.ccb.slice(0,i),v=ccParse(el.dataset.ccb.slice(i+1)),c=S.cc;
@@ -2090,7 +2242,7 @@ async function copyText(s){try{await navigator.clipboard.writeText(s);return tru
 function snapshot(){try{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d');x.drawImage(cv,0,0);x.drawImage(lb,0,0);x.save();x.globalAlpha=.07;x.fillStyle='#0f2a4a';x.font='700 '+Math.round(c.width/38)+'px Helvetica,Arial,sans-serif';x.textAlign='center';x.rotate(-0.38);const wm='PT. AURA INTEGRASI DINAMIKA',st=c.width/5;for(let yy=-c.height;yy<c.height*1.6;yy+=st*0.8)for(let xx=-c.width;xx<c.width*1.6;xx+=st*2.6)x.fillText(wm,xx+((yy/(st*0.8))%2?st*1.3:0),yy);x.restore();
  const a=document.createElement('a');a.download='smart-room-design.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast(t('btn.snap'))}catch(e){toast('Snapshot not available here')}}
 function act(a){
- if(a==='quote')sharePdfWA();else if(a==='closeQ')$('#modal').classList.remove('on');
+ if(a==='quote')sharePdfWA();else if(a==='closeQ'){$('#modal').classList.remove('on');$('#mb').classList.remove('wide')}
  else if(a==='copy')copyText(summaryText(false)).then(ok=>toast(ok?t('q.copied'):'Copy not available here'));
  else if(a==='copyLead')copyText(summaryText(true)).then(ok=>toast(ok?t('q.copied'):'Copy not available here'));
  else if(a==='sent'){sendLead();toast(t('q.sent'))}
@@ -2100,6 +2252,7 @@ function act(a){
  else if(a==='pdf'){leadPing('interested');downloadPdf()}else if(a==='waPdf'){$('#modal').classList.remove('on');sharePdfWA()}
  else if(a==='reset'){S.override={};S.sel=null;refresh()}
  else if(a==='wiring'){S.cc.wiring=!S.cc.wiring;renderChips();draw()}
+ else if(a==='sld'){openSld()}
  else if(a==='labels'){S.labels=!S.labels;refresh()}
  else if(a==='lblOut'){S.lblOut=!S.lblOut;renderChips();draw()}
  else if(a==='lblReset'){S.lblPos={};S.lblOut=false;renderChips();draw()}}
@@ -2269,7 +2422,8 @@ document.addEventListener('click',e=>{
  const o=e.target.closest('[data-wopen]');if(o){openWiz(+o.dataset.wopen===2&&S.space!=='classroom'?2:1,false);return}
  const w=e.target.closest('#wiz [data-wspace],#wiz [data-wsc],#wiz [data-wback],#wiz [data-wclose]');if(!w)return;const d=w.dataset;
  if(d.wspace==='classroom'){applyScenario('classroom');closeWiz()}
- else if(d.wspace==='meeting'||d.wspace==='command'){WIZ.kind=d.wspace;$$('#wiz .wz-k').forEach(e=>e.style.display=e.dataset.k===d.wspace?'':'none');wizGo(2)}
+ else if(d.wspace==='command'){applyScenario('ccStrat');{const lm=SC.ccStrat.lim;S.W=lm.W[1];S.L=lm.L[1];S.H=lm.H[1];fitCamera();refresh();renderLeft()}closeWiz()}
+ else if(d.wspace==='meeting'){WIZ.kind=d.wspace;$$('#wiz .wz-k').forEach(e=>e.style.display=e.dataset.k===d.wspace?'':'none');wizGo(2)}
  else if(d.wsc){applyScenario(d.wsc);closeWiz()}
  else if(d.wback)wizGo(1);
  else if(d.wclose)closeWiz()});
