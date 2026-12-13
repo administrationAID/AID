@@ -1577,7 +1577,7 @@ function refresh(anim){clampPeople();const old=M;M=build();
   const step=now=>{if(ANIM.id!==id)return;const u=Math.min(1,(now-t0)/dur),q=1-u;ANIM.e=1-q*q*q;ANIM.b=1+2.70158*Math.pow(u-1,3)+1.70158*Math.pow(u-1,2);
    if(u>=1){ANIM.e=1;ANIM.b=1;ANIM.prev=null}upload(buildGeometry(M));draw();if(u<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
  else{ANIM.id=(ANIM.id||0)+1;ANIM.prev=null;ANIM.e=1;ANIM.b=1}
- upload(buildGeometry(M));renderRight();renderChips();renderStatus();updateNotes();draw()}
+ upload(buildGeometry(M));renderRight();renderChips();renderStatus();updateNotes();draw();waSync()}
 function applyScenario(id){const sc=SC[id];S.scenario=id;S.space=sc.space;S.layout=sc.layout;S.people=sc.people;[S.W,S.L,S.H]=sc.room;
  S.dev={};sc.dev.forEach(d=>S.dev[d]=true);S.overlays={audio:false,mic:false,cam:false};sc.ov.forEach(k=>S.overlays[k]=true);
  S.override={};S.sel=null;S.ibrand='mh';S.lblPos={};S.tbl=1;S.byod='none';S.cap='ai';S.model='x2';S.ifp='auto';S.ifpMode='single';S.sideDisp=true;S.platform=sc.rp||'byom';S.tdist=1.6;S.mount='wall';S.dkind=sc.dk||'lcd';S.audio='ceil';S.pitch=1.5;S.bezel=3.5;S.edition='win';S.vconn='usb';S.dispSrc='supply';S.enh={};S.wss=true;S.cc=Object.assign({},CCD,sc.cc||{});fitCamera();refresh();renderLeft()}
@@ -2441,7 +2441,7 @@ function renderWiz(){const el=$('#wiz');if(!el||!WIZ)return;
 function wizDots(){const d=$$('#wiz .wz-dots i');d.forEach((e,i)=>{e.className=i+1<WIZ.page?'done':i+1===WIZ.page?'on':''})}
 function wizGo(n){WIZ.page=n;$$('#wiz .wz-pg').forEach(e=>{e.className='wz-pg '+wizPageClass(+e.dataset.pg)});wizDots()}
 function openWiz(page,first){const el=$('#wiz');WIZ={page:page,first:!!first,kind:S.space==='command'?'command':'meeting'};el.classList.remove('gone','out','in');renderWiz();void el.offsetWidth;el.classList.add('in')}
-function closeWiz(){const el=$('#wiz');if(!el||!WIZ)return;el.classList.remove('in');el.classList.add('out');WIZ.first=false;clearTimeout(closeWiz.t);closeWiz.t=setTimeout(()=>el.classList.add('gone'),600)}
+function closeWiz(){const el=$('#wiz');if(!el||!WIZ)return;el.classList.remove('in');el.classList.add('out');WIZ.first=false;clearTimeout(closeWiz.t);closeWiz.t=setTimeout(()=>{el.classList.add('gone');waSync()},600)}
 document.addEventListener('click',e=>{
  const o=e.target.closest('[data-wopen]');if(o){openWiz(+o.dataset.wopen===2&&S.space!=='classroom'?2:1,false);return}
  const w=e.target.closest('#wiz [data-wspace],#wiz [data-wsc],#wiz [data-wback],#wiz [data-wclose]');if(!w)return;const d=w.dataset;
@@ -2501,6 +2501,12 @@ function leadPing(status){
  try{const D=pdfData();fetch(CONFIG.leadEndpoint,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},
   body:JSON.stringify({ref:refCode(),status,ts:new Date().toISOString(),lang:S.lang,src:SRC,brief:BRIEF,lead:LEAD,needs:D.needs,parts:D.bom.map(r=>r.g+': '+r.name+' x '+r.q),link:designLink(),device:/Mobi/.test(navigator.userAgent)?'mobile':'desktop'})})}catch(e){console.error(e)}}
 const sendLead=()=>leadPing('sent');
+/* The green WhatsApp button of the website page: tell the page what the visitor has designed so the chat opens with
+   a short note and the design link. The page (aidrd script) reads status 'wa'. Short text only: the full spec goes with the PDF. */
+function waText(){const id=S.lang==='id',L=needsLines().slice(0,2),lk=designLink();
+ return[id?'Halo Aura Integrasi Dinamika, saya sudah merancang ruangan di Room Designer dan ingin konsultasi / minta penawaran.':'Hello Aura Integrasi Dinamika, I designed my room in the Room Designer and would like a consultation / quote.','']
+  .concat(L).concat(lk?['',`${t('ld.link')}: ${lk}`]:[]).concat(['',`${t('ld.ref')}: ${refCode()}`]).join('\n')}
+var WAT=null;function waSync(){clearTimeout(WAT);WAT=setTimeout(()=>{try{const w=$('#wiz');if(w&&!w.classList.contains('gone'))return;if(window.parent&&window.parent!==window)window.parent.postMessage({aid:'room-designer',status:'wa',text:waText()},'*')}catch(e){}},500)}
 /* optional brief: three taps and two optional fields */
 function creditHtml(){const im=document.querySelector('.logo img.aid');return`<div class="cred">${im?`<img src="${im.src}" alt="">`:''}<span>Design by <b>PT. Aura Integrasi Dinamika</b> \u00a9 ${new Date().getFullYear()}</span></div>`}
 function renderBrief(){const gk={when:'w',rooms:'r',buyer:'b'},grp=(k,keys)=>`<label>${t('ld.'+k)}</label><div class="bq">`+keys.map(x=>`<button data-br="${k}:${x}" class="${BRIEF[k]===x?'on':''}">${t('ld.'+gk[k]+'.'+x)}</button>`).join('')+`</div>`;
