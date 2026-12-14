@@ -1549,7 +1549,7 @@ function renderRight(){
  $('#right').innerHTML=h}
 function renderChips(){
  $('#viewChips').innerHTML=['3d','plan'].map(v=>`<button class="chip ${S.view===v?'on':''}" data-view="${v}">${t('view.'+(v==='3d'?'d3':'plan'))}</button>`).join('');
- $('#lblChips').innerHTML=`<button class="chip ${S.labels?'on':''}" data-act="labels">${t('labels')}</button>`+(isCC()?`<button class="chip ${S.cc.wiring?'on':''}" data-act="wiring">${t('cc.wiring')}</button>`+`<button class="chip" data-act="sld">${sl('chip')}</button>`:'')+(S.labels?`<button class="chip ${S.lblOut?'on':''}" data-act="lblOut" title="${t('lblOutT')}">${t('lblOut')}</button>`+(Object.keys(S.lblPos||{}).length?`<button class="chip" data-act="lblReset">${t('lblReset')}</button>`:''):'');
+ $('#lblChips').innerHTML=`<button class="chip ${S.labels?'on':''}" data-act="labels">${t('labels')}</button>`+(isCC()?`<button class="chip ${S.cc.wiring?'on':''}" data-act="wiring">${t('cc.wiring')}</button>`:'')+`<button class="chip" data-act="sld">${sl('chip')}</button>`+(S.labels?`<button class="chip ${S.lblOut?'on':''}" data-act="lblOut" title="${t('lblOutT')}">${t('lblOut')}</button>`+(Object.keys(S.lblPos||{}).length?`<button class="chip" data-act="lblReset">${t('lblReset')}</button>`:''):'');
  $('#tgV').textContent=t('grp.view');$('#tgS').textContent=t('grp.show');$('#tgC').textContent=t('grp.cov');
  const C={audio:'#1fa971',mic:'#408cff',cam:'#ff9f1c'};
  $('#ovChips').innerHTML=!isMeet()?'':['audio','mic','cam'].filter(k=>M.has[k]).map(k=>`<button class="chip ${S.overlays[k]?'on':''}" data-ov="${k}" style="--c:${C[k]}">${t('ov.'+k)}</button>`).join('');
@@ -1963,7 +1963,7 @@ ccMerge(I18N.en,{
   ctl:'Wall control',ctlNote:'A touch panel on the supervisor desk (the highest operator level) controls what the wall shows.',
   vp:'Video processor',vpAuto:'Auto',vpNote:'Without network sources a chassis-based processor is used.',
   vpWin:'Network sources need a Windows-based videowall controller (Datapath).',vpLed:'LED walls use a Novastar processor.',
-  wHide:'Hide wiring in the 3D view',wShow:'Show wiring in the 3D view',wiring:'Wiring',wRaised:'under the raised floor',wCeil:'along the floor',wt:{hdmi:'HDMI cable, up to 10 m',ext:'Cat6 HDMI extender, up to 70 m',eth:'Ethernet to LED cabinets',net:'Network: dashboards, CCTV streams',ctl:'Control: touch panel to controller'},
+  wHide:'Hide wiring in the 3D view',wShow:'Show wiring in the 3D view',wiring:'Wiring',wRaised:'under the raised floor',wCeil:'along the floor',wt:{hdmi:'HDMI cable, up to 10 m',ext:'Cat6 HDMI extender, up to 70 m',eth:'Ethernet to LED cabinets',net:'Network: dashboards, CCTV streams',ctl:'Control: touch panel to controller',usb:'USB cable',aud:'Audio cable'},
   flow:'Signal path',m:{ops:'Operator desks',wall:'Video wall',res:'Resolution',dist:'Nearest / farthest operator',type:'Display',in:'Signal inputs',proc:'Video processor',out:'Display outputs',cab:'HDMI cable runs'},
   mVal:{ops:'{n} of {r} + 1 supervisor',cab:'{a} direct, {b} with extender',cabLong:'longest about {l} m',inVal:'{n} local',inNet:'{n} local + {s} network',outLcd:'{n} HDMI',outLed:'{n} Ethernet ports'},
   w:{cap:'Only {c} desks fit; you asked for {n}. Make the room wider or longer.',wide:'The wall is wider than 15 m.',pitch:'At {d} m from the nearest operator, {p} may show pixels. A finer pitch, or a first row further from the wall, gives a cleaner picture.',long:'A cable run of about {l} m is longer than 70 m. Add a second processor room or move it closer.'},
@@ -1997,7 +1997,7 @@ ccMerge(I18N.id,{
   ctl:'Wall control',ctlNote:'Touch panel di meja supervisor (level operator tertinggi) mengatur apa yang tampil di wall.',
   vp:'Video processor',vpAuto:'Otomatis',vpNote:'Tanpa sumber network dipakai processor berbasis chassis.',
   vpWin:'Sumber network memakai Windows-based videowall controller (Datapath).',vpLed:'LED wall memakai processor Novastar.',
-  wHide:'Sembunyikan wiring di view 3D',wShow:'Tampilkan wiring di view 3D',wiring:'Wiring',wRaised:'di bawah raised floor',wCeil:'di sepanjang lantai',wt:{hdmi:'Kabel HDMI, sampai 10 m',ext:'Extender HDMI Cat6, sampai 70 m',eth:'Ethernet ke cabinet LED',net:'Network: dashboard, stream CCTV',ctl:'Kontrol: touch panel ke controller'},
+  wHide:'Sembunyikan wiring di view 3D',wShow:'Tampilkan wiring di view 3D',wiring:'Wiring',wRaised:'di bawah raised floor',wCeil:'di sepanjang lantai',wt:{hdmi:'Kabel HDMI, sampai 10 m',ext:'Extender HDMI Cat6, sampai 70 m',eth:'Ethernet ke cabinet LED',net:'Network: dashboard, stream CCTV',ctl:'Kontrol: touch panel ke controller',usb:'Kabel USB',aud:'Kabel audio'},
   flow:'Jalur sinyal',m:{ops:'Meja operator',wall:'Video wall',res:'Resolusi',dist:'Operator terdekat / terjauh',type:'Display',in:'Input sinyal',proc:'Video processor',out:'Output display',cab:'Kabel HDMI'},
   mVal:{ops:'{n} dari {r} + 1 supervisor',cab:'{a} langsung, {b} pakai extender',cabLong:'terpanjang sekitar {l} m',inVal:'{n} lokal',inNet:'{n} lokal + {s} network',outLcd:'{n} HDMI',outLed:'{n} port Ethernet'},
   w:{cap:'Hanya {c} meja yang muat, Anda minta {n}. Lebarkan atau panjangkan ruang.',wide:'Wall lebih lebar dari 15 m.',pitch:'Pada jarak {d} m dari operator terdekat, {p} mungkin masih terlihat pikselnya. Pitch lebih halus, atau baris pertama lebih jauh dari wall, memberi gambar lebih bersih.',long:'Kabel sekitar {l} m lebih panjang dari 70 m. Tambah ruang processor kedua atau dekatkan.'},
@@ -2058,7 +2058,7 @@ function ccRightHead(){const K=M.cc,w=K.wall,c=K.cnt,r=K.runs,V=K.vp,resN=w.rx>=
  return h}
 
 /* ---- wiring overlay: cable routes drawn on the label layer, colour coded by type ---- */
-const CCWC={hdmi:'#19d3ff',ext:'#ffb020',eth:'#a78bfa',net:'#3ddc84',ctl:'#ff6fb5'};
+const CCWC={hdmi:'#19d3ff',ext:'#ffb020',eth:'#a78bfa',net:'#3ddc84',ctl:'#ff6fb5',usb:'#6c7ae0',aud:'#e8590c'};
 function ccWires(){const K=M.cc,c=S.cc,H=S.H,{W,L}=S,w=[],yL=c.raised?-0.14:0.025,vp=[0,1.1,-1.3],tz=-0.7;
  const route=(ty,x,y,z,seed,len,end)=>{const o=((seed*7)%11-5)*0.035;return{ty,len,pts:[[x,y,z],[x,yL+o*0.4,z],[x,yL+o*0.4,tz+o],[o,yL+o*0.4,tz+o],end||[o,vp[1]+o*0.3,vp[2]]]}};
  let sd=0;
@@ -2136,6 +2136,113 @@ const SLT={en:{btn:'Single-line diagram and ports',chip:'Single-line',title:'Sin
  tbl:'Daftar port per produk',th:['Produk','Jml','Port masuk','Port keluar','Kabel'],note:'Jumlah port mengikuti desain di atas. Detail port produk adalah angka umum dari spesifikasi yang dipublikasikan dan dikonfirmasi di quotation final.',close:'Tutup',pdfT:'Single-line diagram dan koneksi port',
  cabOps:'HDMI langsung sampai 10 m ({s}); extender Cat6 di atas 10 m ({e})',cabNet:'Cat6 / Ethernet ke switch',cabH:'Kabel HDMI',cabX:'Cat6 antara TX dan RX, sampai 70 m',cabLed:'Ethernet Cat6 ke cabinet LED, loop cabling',cabCtl:'Kabel kontrol Ethernet dan RS-232'}};
 const sl=(k,o)=>{let s=(SLT[S.lang]||SLT.en)[k];if(s==null)s=SLT.en[k];if(o)for(const q in o)s=s.split('{'+q+'}').join(o[q]);return s};
+/* ---- single-line diagram for classrooms and meeting rooms (same drawing kit as the command centre) ---- */
+Object.assign(SLT.en,{
+ tLap:'Teacher laptop',lapM:'Laptop',lapD:'Optional source; shares by cable or wirelessly',lapMD:'Any laptop; joins the call and shows content',
+ stu:'Student devices',stuD:'Share their screen wirelessly over Wi-Fi',camX:'Extra conference camera',wdg:'Wireless sharing dongle',wdgD:'Plugs into the display (USB-A)',
+ net:'Customer network',netD:'Switch and Wi-Fi access point, supplied by the customer IT team',netIn:'LAN / Wi-Fi IN (internet)',netOut:'LAN OUT (RJ45)',netWifi:'Wi-Fi (wireless)',
+ connH:'Connections',coreH:'Room system',dispH:'Display and audio',
+ vbar:'USB videobar',vbarD:'Camera, microphones and speakers in one bar',wt15:'Wireless BYOM dongle',wt15D:'Pairs the laptop to the V50 kit wirelessly',wp:'Wireless presentation dongle',wpD:'Plugs into the display',
+ ptz:'PTZ camera, 4K',ptzD:'12× optical zoom, auto-framing',dsp:'Audio processor (DSP)',dspD:'Echo cancellation and mixer',mic:'Ceiling microphone array',gmic:'Gooseneck microphone',spk:'Ceiling speaker',
+ ctlP:'Room control processor',ctlT:'Touch control panel',book:'Room booking panel',exp:'Expansion microphones',custom:'Custom room system',customD:'Designed with our team: sources, network and control are confirmed in the quotation',
+ ledC:'dvLED controller / sending card',vwC:'Videowall controller / processor',side:'Side displays',sideD:'Cabling to the side displays is confirmed in the quotation',annot:'Annotation display',annotD:'Shown on the main display; touch over USB',
+ noDisp:'Display not included',noDispD:'Add a display in the design to complete this diagram',mt71:'with MAXHUB MT71 PC module (OPS slot)',builtIn:'Built-in computer, camera, microphones and speakers',
+ tNote:'Cable counts follow the design above. Product port details are typical published figures and are confirmed in the final quotation. Power cables are not shown.'});
+Object.assign(SLT.id,{
+ tLap:'Laptop guru',lapM:'Laptop',lapD:'Sumber opsional; berbagi lewat kabel atau nirkabel',lapMD:'Laptop apa saja; ikut meeting dan menampilkan konten',
+ stu:'Perangkat siswa',stuD:'Berbagi layar nirkabel lewat Wi-Fi',camX:'Kamera konferensi tambahan',wdg:'Dongle berbagi layar nirkabel',wdgD:'Dicolok ke display (USB-A)',
+ net:'Jaringan customer',netD:'Switch dan Wi-Fi access point, disediakan tim IT customer',netIn:'LAN / Wi-Fi IN (internet)',netOut:'LAN OUT (RJ45)',netWifi:'Wi-Fi (nirkabel)',
+ connH:'Koneksi',coreH:'Sistem ruangan',dispH:'Display dan audio',
+ vbar:'Videobar USB',vbarD:'Kamera, mikrofon dan speaker dalam satu bar',wt15:'Dongle BYOM nirkabel',wt15D:'Menyambungkan laptop ke V50 Kit secara nirkabel',wp:'Dongle presentasi nirkabel',wpD:'Dicolok ke display',
+ ptz:'Kamera PTZ, 4K',ptzD:'Zoom optik 12×, auto-framing',dsp:'Audio processor (DSP)',dspD:'Echo cancellation dan mixer',mic:'Ceiling microphone array',gmic:'Gooseneck microphone',spk:'Ceiling speaker',
+ ctlP:'Control processor ruangan',ctlT:'Touch panel kontrol',book:'Panel booking ruangan',exp:'Expansion microphone',custom:'Sistem ruang custom',customD:'Dirancang bersama tim kami: sumber, jaringan dan kontrol dikonfirmasi di penawaran',
+ ledC:'Controller dvLED / sending card',vwC:'Controller / prosesor videowall',side:'Display samping',sideD:'Kabel ke display samping dikonfirmasi di penawaran',annot:'Display anotasi',annotD:'Tampil di display utama; sentuh lewat USB',
+ noDisp:'Display tidak termasuk',noDispD:'Tambahkan display di desain untuk melengkapi diagram ini',mt71:'dengan MAXHUB MT71 PC module (slot OPS)',builtIn:'Komputer, kamera, mikrofon dan speaker bawaan',
+ tNote:'Jumlah kabel mengikuti desain di atas. Detail port produk adalah angka umum dari spesifikasi yang dipublikasikan dan dikonfirmasi di penawaran final. Kabel daya tidak digambar.'});
+function sldKit(X,WD){
+ const items=[],links=[],P={},gap={},FT=15,FD=12.5,FP=13;
+ const box=(id,col,y,title,desc,ports,acc)=>{const x=X[col],wd=WD[col],tl=pdfWrap(title,wd-22,true,FT),dl=[];desc.filter(Boolean).forEach(s=>pdfWrap(s,wd-22,false,FD).forEach(l=>dl.push(l)));
+  let h=10+tl.length*18;const th=h;if(dl.length)h+=dl.length*15+4;h+=4;let py=y+h;
+  const pr=ports.filter(Boolean).map(p=>{const wl=pdfWrap(p.txt,wd-32,false,FP),hh=Math.max(24,wl.length*16+8),o=Object.assign({},p,{wl,y:py+hh/2,hh});py+=hh;return o});
+  h=py-y+3;items.push({k:'box',x,y,w:wd,h,th,tl,dl,acc,ports:pr});pr.forEach(p=>{P[p.id]={x:p.side==='r'?x+wd:x,y:p.y}});return y+h};
+ const link=(a,b,ty,lab,o)=>{o=o||{};const A=P[a],B=P[b];if(!A||!B)return;const g=o.g||a+b;gap[g]=(gap[g]||0)+1;const off=((gap[g]-1)%5-2)*7;
+  const mx=(A.x+B.x)/2+off;links.push({pts:[[A.x,A.y],[mx,A.y],[mx,B.y],[B.x,B.y]],ty,lab,lx:A.x+7,ly:A.y-6,A,B})};
+ /* a cable that would run behind a box in another column is sent round below the boxes instead */
+ const hits=(p0,p1)=>items.some(b=>{const x0=b.x+2,x1=b.x+b.w-2,y0=b.y+2,y1=b.y+b.h-2;
+  if(p0[1]===p1[1])return p0[1]>y0&&p0[1]<y1&&Math.max(p0[0],p1[0])>x0&&Math.min(p0[0],p1[0])<x1;
+  return p0[0]>x0&&p0[0]<x1&&Math.max(p0[1],p1[1])>y0&&Math.min(p0[1],p1[1])<y1});
+ const route=bottom=>{let k=0;links.forEach(l=>{const q=l.pts;let bad=false;for(let i=0;i<q.length-1;i++)if(hits(q[i],q[i+1]))bad=true;
+  if(bad){const lane=bottom+10+(k++)*9,A=l.A,B=l.B;l.pts=[[A.x,A.y],[A.x+14+k%3*4,A.y],[A.x+14+k%3*4,lane],[B.x-14-k%3*4,lane],[B.x-14-k%3*4,B.y],[B.x,B.y]]}});return bottom+10+k*9+14};
+ return{items,links,box,link,P,route}}
+function stdSld(){
+ const m=M,meet=isMeet(),I=m.items,cnt=k=>I.filter(i=>i.type===k).length,plat=S.platform,E=S.enh||{},byo=meet&&plat==='byom',brd=meet&&plat==='board',rmS=meet&&plat==='room',pro=isPro();
+ const disp=m.bom.find(r=>r.g==='display'),dk=m.dkind||'lcd',n=m.ifp?m.ifp.n:0,WI=m.wss,hw=!!(WI&&WI.hw&&(S.wss||(!meet&&S.byod&&S.byod!=='none')));
+ const camX=!!cnt('camClass'),tiny=S.scenario==='huddle'||S.scenario==='small',wl=byo&&!pro&&S.vconn==='wl',expo=!!(E.exp&&byo&&!tiny&&!pro),wp=!!(E.wp&&byo),book=!!(meet&&!rmS&&E.book),ctrl=!!(meet&&!rmS&&E.ctrl);
+ const side=!!(m.side&&m.side.on),annot=!!(pro&&m.annot),stuN=!meet&&S.byod&&S.byod!=='none'?m.seats.length:0,netB=!meet||brd||rmS||book||ctrl,vwN=dk==='vw'&&disp?disp.q:0;
+ const useI=netB||wl||wp||(hw&&!meet),useP=byo||rmS||ctrl||dk==='led'||!!vwN,cols=['s',useI?'i':null,useP?'p':null,'d'].filter(Boolean);
+ const WD={s:210,i:180,p:200,d:210},X={};let xx=0;cols.forEach(k=>{X[k]=xx;xx+=WD[k]+50});
+ const K=sldKit(X,WD),link=K.link,rows=[],sy={s:40,i:40,p:40,d:40};
+ const IDM={'HDMI / USB, confirmed in the quotation':'HDMI / USB, dikonfirmasi di penawaran','Confirmed in the quotation':'Dikonfirmasi di penawaran','Plugged directly into the display':'Dicolok langsung ke display','Supplied cable':'Kabel bawaan','Shielded audio cable':'Kabel audio shielded','Speaker cable':'Kabel speaker','HDMI and USB cable':'Kabel HDMI dan USB','USB cable':'Kabel USB','USB cable to laptop':'Kabel USB ke laptop','USB / wireless':'USB / nirkabel','HDMI cable':'Kabel HDMI','HDMI cable per panel':'Kabel HDMI per panel','Ethernet and RS-232 control cables':'Kabel kontrol Ethernet dan RS-232','HDMI cable; Cat6 to the LED cabinets':'Kabel HDMI; Cat6 ke cabinet LED','HDMI cable, up to 5 m; USB cable':'Kabel HDMI, sampai 5 m; kabel USB','Cat6 Ethernet':'Ethernet Cat6','Wi-Fi':'Wi-Fi'};
+ const put=(id,col,base,q,desc,ports,acc,cab)=>{cab=S.lang==='id'&&IDM[cab]||cab;sy[col]=K.box(id,col,sy[col],base+(q>1?' ×'+q:''),desc,ports,acc)+14;
+  rows.push([base,String(q),ports.filter(p=>p&&p.side==='l').map(p=>p.txt).join('; ')||'-',ports.filter(p=>p&&p.side==='r').map(p=>p.txt).join('; ')||'-',cab||'-'])};
+ const BL='#2f7fe8',OR='#ff9f1a',GR='#3ddc84',PK='#ff6fb5',TE='#14a39a',NV='#0e1830',HC='HDMI cable',dispIn=Math.max(1,(rmS?0:1)+(wp?1:0));
+ /* sources */
+ const lapP=pro?[{id:'lap_h',side:'r',ty:'hdmi',txt:'HDMI OUT ×'+(annot?2:1)},{id:'lap_u',side:'r',ty:'usb',txt:'USB OUT ×2 (camera, audio)'}]
+  :byo?[{id:'lap_h',side:'r',ty:'hdmi',txt:'HDMI OUT ×1'},wl?{id:'lap_u',side:'r',ty:'usb',txt:'USB-A OUT ×1 (dongle)'}:{id:'lap_u',side:'r',ty:'usb',txt:'USB OUT ×1 (videobar)'}]
+  :[{id:'lap_h',side:'r',ty:'hdmi',txt:'HDMI / USB-C OUT ×1'}];
+ put('lap','s',sl(meet?'lapM':'tLap'),1,[sl(meet?'lapMD':'lapD')],lapP,BL,'HDMI / USB, confirmed in the quotation');
+ if(stuN||(!meet&&S.wss))put('stu','s',sl('stu'),stuN||S.people,[sl('stuD')],[{id:'stu_o',side:'r',ty:'net',txt:sl('netWifi')}],BL,'Wi-Fi');
+ if(camX)put('cam','s',sl('camX'),1,[],[{id:'cam_o',side:'r',ty:'usb',txt:'USB OUT ×1'}],BL,'USB cable');
+ if(ctrl)put('tp','s',sl('ctlT'),1,[],[{id:'tp_o',side:'r',ty:'ctl',txt:'LAN (PoE) OUT'}],PK,'Cat6 Ethernet');
+ if(book)put('bk','s',sl('book'),1,[],[{id:'bk_o',side:'r',ty:'net',txt:'LAN (PoE) OUT'}],PK,'Cat6 Ethernet');
+ if(pro){const k=cnt('micArray')||cnt('gmic');put('mic','s',sl(cnt('gmic')?'gmic':'mic'),k,[],[{id:'mic_o',side:'r',ty:'aud',txt:'MIC OUT ×'+k}],BL,'Shielded audio cable')}
+ if(expo)put('exp','s',sl('exp'),2,[],[{id:'exp_o',side:'r',ty:'usb',txt:'DAISY OUT ×1 each'}],BL,'Supplied cable');
+ /* connection column */
+ if(netB){const dl=(!meet||brd)?n:0,k=Math.max(1,dl+(rmS?1:0)+(ctrl?1:0)),p=[{id:'net_i',side:'l',ty:'net',txt:sl('netIn')}];if(!meet)p.push({id:'net_w',side:'l',ty:'net',txt:sl('netWifi')});if(book)p.push({id:'net_d',side:'l',ty:'net',txt:'LAN IN (booking panel)'});
+  p.push({id:'net_o',side:'r',ty:'net',txt:sl('netOut')+' ×'+k});put('net','i',sl('net'),1,[sl('netD')],p,GR,'Cat6 Ethernet')}
+ if(wl)put('wt','i',sl('wt15'),1,[sl('wt15D')],[{id:'wt_i',side:'l',ty:'usb',txt:'USB-A IN ×1'},{id:'wt_o',side:'r',ty:'net',txt:'Wireless link'}],OR,'USB / wireless');
+ if(wp)put('wp','i',sl('wp'),1,[sl('wpD')],[{id:'wp_o',side:'r',ty:'hdmi',txt:'HDMI OUT ×1'}],OR,HC);
+ if(hw&&!meet)put('wd','i',sl('wdg'),1,[sl('wdgD')],[{id:'wd_o',side:'r',ty:'usb',txt:'USB-A ×1'}],OR,'Plugged directly into the display');
+ /* room system */
+ if(byo&&!pro)put('vb','p',t(wl?'bom.v50':'bom.u50'),1,[sl('vbarD')],[wl?{id:'vb_w',side:'l',ty:'net',txt:'Wireless BYOM link'}:{id:'vb_i',side:'l',ty:'usb',txt:'USB IN ×1 (laptop)'},expo?{id:'vb_e',side:'l',ty:'usb',txt:'Expansion mic IN ×2'}:null],NV,'USB cable to laptop');
+ if(pro){const k=cnt('micArray')||cnt('gmic'),s=cnt('ceilSpk');
+  put('ptz','p',sl('ptz'),1,[sl('ptzD')],[{id:'ptz_i',side:'l',ty:'usb',txt:'USB IN ×1 (laptop)'}],NV,'USB cable');
+  put('dsp','p',sl('dsp'),1,[sl('dspD')],[{id:'dsp_u',side:'l',ty:'usb',txt:'USB IN ×1 (laptop)'},{id:'dsp_m',side:'l',ty:'aud',txt:'MIC IN ×'+k},{id:'dsp_s',side:'r',ty:'aud',txt:'SPEAKER OUT ×'+s}],NV,'Shielded audio cable')}
+ if(rmS)put('cs','p',sl('custom'),1,[sl('customD')],[{id:'cs_i',side:'l',ty:'hdmi',txt:'Sources IN'},{id:'cs_o',side:'r',ty:'hdmi',txt:'HDMI OUT'}],NV,'Confirmed in the quotation');
+ if(ctrl)put('cp','p',sl('ctlP'),1,[],[{id:'cp_t',side:'l',ty:'ctl',txt:'LAN IN (touch panel)'},{id:'cp_i',side:'l',ty:'net',txt:'LAN IN (network)'},{id:'cp_o',side:'r',ty:'ctl',txt:'RS-232 / LAN control OUT'}],PK,'Ethernet and RS-232 control cables');
+ if(dk==='led')put('lc','p',sl('ledC'),1,[],[{id:'lc_i',side:'l',ty:'hdmi',txt:'HDMI IN ×1'},{id:'lc_o',side:'r',ty:'eth',txt:'RJ45 ETHERNET OUT (1GbE, loop cabling)'}],NV,'HDMI cable; Cat6 to the LED cabinets');
+ if(vwN)put('vc','p',sl('vwC'),1,[],[{id:'vc_i',side:'l',ty:'hdmi',txt:'HDMI IN ×1'},{id:'vc_o',side:'r',ty:'hdmi',txt:'HDMI OUT ×'+vwN}],NV,'HDMI cable per panel');
+ /* display and audio */
+ const ctlIn=ctrl?{id:'d_c',side:'l',ty:'ctl',txt:'RS-232 / LAN control IN'}:null,dn=disp?disp.name:'',mt71=m.bom.some(r=>r.name===t('pcModule'));
+ if(!m.ifp)put('disp','d',sl('noDisp'),1,[sl('noDispD')],[],TE,'-');
+ else if(dk==='led')put('disp','d',dn,1,[],[{id:'d_i',side:'l',ty:'eth',txt:'RJ45 ETHERNET IN (Cat6, 1GbE)'},ctlIn],TE,'Cat6 Ethernet');
+ else if(vwN)put('disp','d',dn,vwN,[],[{id:'d_i',side:'l',ty:'hdmi',txt:'HDMI IN ×'+vwN+' (1 per panel)'},ctlIn],TE,HC);
+ else{const bi=!meet||brd,ea=n>1?' each':'';
+  put('disp','d',dn,Math.max(1,n),[bi?sl('builtIn'):null,mt71?sl('mt71'):null],
+   [{id:'d_h',side:'l',ty:'hdmi',txt:'HDMI IN ×'+dispIn+ea},bi||hw||wp?{id:'d_u',side:'l',ty:'usb',txt:'USB-A / USB-C ×'+(1+(camX?1:0)+(hw&&!meet?1:0))+ea}:null,bi&&netB?{id:'d_l',side:'l',ty:'net',txt:'LAN RJ45 ×1'+ea}:null,ctlIn],TE,HC+', up to 5 m; USB cable')}
+ if(pro){const s=cnt('ceilSpk');put('spk','d',sl('spk'),s,[],[{id:'spk_i',side:'l',ty:'aud',txt:'SPEAKER IN ×'+s}],TE,'Speaker cable')}
+ if(side)put('sd','d',sl('side'),2,[sl('sideD')],[],TE,'Confirmed in the quotation');
+ if(annot)put('an','d',sl('annot'),1,[sl('annotD')],[{id:'an_h',side:'l',ty:'hdmi',txt:'HDMI IN ×1'},{id:'an_u',side:'l',ty:'usb',txt:'USB (touch) ×1'}],TE,'HDMI and USB cable');
+ /* cables */
+ const hn=Math.max(1,n);
+ if(rmS){link('lap_h','cs_i','hdmi','×1',{g:'a'});link('cs_o','d_h','hdmi','×1',{g:'b'})}
+ else{
+  link('lap_h','d_h','hdmi','×'+hn,{g:'a'});
+  if(vwN){link('lap_h','vc_i','hdmi','×1',{g:'a'});link('vc_o','d_i','hdmi','×'+vwN,{g:'b'})}
+  if(dk==='led'){link('lap_h','lc_i','hdmi','×1',{g:'a'});link('lc_o','d_i','eth','',{g:'b'})}
+  if(byo&&!pro&&!wl)link('lap_u','vb_i','usb','×1',{g:'c'});
+  if(wl){link('lap_u','wt_i','usb','×1',{g:'c'});link('wt_o','vb_w','net','',{g:'c'})}
+  if(expo)link('exp_o','vb_e','usb','×2',{g:'c'});
+  if(pro){link('lap_u','ptz_i','usb','×1',{g:'c'});link('lap_u','dsp_u','usb','×1',{g:'c'});link('mic_o','dsp_m','aud','×'+(cnt('micArray')||cnt('gmic')),{g:'c'});link('dsp_s','spk_i','aud','×'+cnt('ceilSpk'),{g:'b'});
+   if(annot){link('lap_h','an_h','hdmi','×1',{g:'a'});link('lap_u','an_u','usb','×1',{g:'c'})}}
+  link('wp_o','d_h','hdmi','×1',{g:'b'});link('cam_o','d_u','usb','×1',{g:'c'});link('wd_o','d_u','usb','×1',{g:'c'})}
+ if(netB){link('stu_o','net_w','net','Wi-Fi',{g:'n'});link('net_o','d_l','net','',{g:'n'});link('net_o','cp_i','net','',{g:'n'});link('net_o','cs_i','net','',{g:'n'});link('tp_o','cp_t','ctl','',{g:'n'});link('bk_o','net_d','net','',{g:'n'})}
+ link('cp_o','d_c','ctl','',{g:'k'});
+ const H=K.route(Math.max(sy.s,sy.i,sy.p,sy.d))+6,hn2={s:'hSrc',i:'connH',p:'coreH',d:'dispH'},hd=cols.map(k=>({x:X[k],w:WD[k],y:20,txt:sl(hn2[k])}));
+ return{w:xx-50+10,h:H,items:K.items,links:K.links,hd,rows,std:true}}
+function sldData(){return isCC()?ccSld():stdSld()}
+const STDWT={en:{hdmi:'HDMI cable',eth:'Ethernet to LED cabinets',usb:'USB cable',aud:'Audio cable',net:'Network: LAN and Wi-Fi',ctl:'Control: touch panel and processor'},id:{hdmi:'Kabel HDMI',eth:'Ethernet ke cabinet LED',usb:'Kabel USB',aud:'Kabel audio',net:'Jaringan: LAN dan Wi-Fi',ctl:'Kontrol: touch panel dan processor'}};
+const sldWt=(k,std,lang)=>std&&STDWT[lang||'en'][k]||I18N[lang||'en'].cc.wt[k];
 function ccSld(){
  const K=M.cc,c=S.cc,w=K.wall,V=K.vp,r=K.runs,rg=K.rg,cn=K.cnt,net=c.dash+c.ipc,ex=c.ctrl==='extron',lcd=K.kind==='lcd',nv=V.path==='novastar',win=V.path==='windows';
  const items=[],links=[],P={},rows=[],X={s:0,i:240,p:430,o:690,d:860},WD={s:200,i:150,p:220,o:130,d:180},FT=15,FD=12.5,FP=13,gap={};
@@ -2224,12 +2331,12 @@ function ccSldSvg(d){const esc2=s=>String(s).replace(/&/g,'&amp;').replace(/</g,
    p.wl.forEach((s,i)=>o.push(`<text x="${r?b.x+b.w-15:b.x+15}" y="${p.y-(p.wl.length-1)*8+i*16+4.5}" font-size="13" fill="#10233f" text-anchor="${r?'end':'start'}">${esc2(s)}</text>`));
    o.push(`<rect x="${x-5.5}" y="${p.y-5.5}" width="11" height="11" rx="2.5" fill="${CCWC[p.ty]}" stroke="#fff" stroke-width="1.5"/>`)})});
  o.push('</svg>');return o.join('')}
-function openSld(){const d=ccSld(),K=M.cc,c=S.cc,used=new Set();d.links.forEach(l=>used.add(l.ty));
- const lg=['hdmi','ext','eth','net','ctl'].filter(k=>used.has(k)).map(k=>`<span style="display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0;font-size:12px"><i style="display:inline-block;width:22px;height:0;border-top:3px ${k==='net'||k==='ctl'?'dashed':'solid'} ${CCWC[k]}"></i>${esc(t('cc.wt.'+k))}</span>`).join('');
+function openSld(){const d=sldData(),used=new Set();d.links.forEach(l=>used.add(l.ty));
+ const lg=['hdmi','ext','eth','usb','aud','net','ctl'].filter(k=>used.has(k)).map(k=>`<span style="display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0;font-size:12px"><i style="display:inline-block;width:22px;height:0;border-top:3px ${k==='net'||k==='ctl'?'dashed':'solid'} ${CCWC[k]}"></i>${esc(sldWt(k,d.std,S.lang))}</span>`).join('');
  const th=sl('th'),tb=`<div style="overflow-x:auto"><table class="sldt"><tr>${th.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${d.rows.map(r=>`<tr>${r.map((x,i)=>`<td${i===1?' style="text-align:center"':''}>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
  $('#mb').classList.add('wide');
  $('#mb').innerHTML=`<h2>${esc(sl('title'))}</h2><div class="note" style="margin-bottom:8px">${esc(sl('sub'))}</div><div style="margin:2px 0 8px">${lg}</div><div style="overflow-x:auto;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fbfdff">${ccSldSvg(d)}</div>
-  <h3 style="margin:16px 0 6px;color:var(--navy);font-size:15px">${esc(sl('tbl'))}</h3>${tb}<div class="note" style="margin-top:8px">${esc(sl('note'))}</div><button class="btn sec" style="margin-top:10px" data-act="closeQ">${esc(sl('close'))}</button>`;
+  <h3 style="margin:16px 0 6px;color:var(--navy);font-size:15px">${esc(sl('tbl'))}</h3>${tb}<div class="note" style="margin-top:8px">${esc(sl(d.std?'tNote':'note'))}</div><button class="btn sec" style="margin-top:10px" data-act="closeQ">${esc(sl('close'))}</button>`;
  $('#modal').classList.add('on')}
 
 /* ---- events ---- */
@@ -2324,30 +2431,57 @@ setLang(S.lang);applyScenario('classroom');
 /* ============ PDF summary: hand-written PDF writer (no libraries). English only, AID look: navy + green, Helvetica ============ */
 const PDF_HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
 const PDF_BW=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
-function pdfClean(s){return String(s==null?'':s).replace(/[″“”]/g,'"').replace(/[′‘’]/g,"'").replace(/[–—−]/g,'-').replace(/≈/g,'~').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/…/g,'...').replace(/→/g,'->').replace(/•/g,'\u0095').replace(/[\u{1F000}-\u{1FFFF}☀-➿️]/gu,'').replace(/[^\x20-\x7E\xB0\xB7\xD7\x95]/g,'?')}
-function pdfW(s,bold,size){const T=bold?PDF_BW:PDF_HW;let w=0;for(const ch of s){const c=ch.charCodeAt(0);w+=c>=32&&c<=126?T[c-32]:c===0xD7?584:c===0xB7?278:c===0xB0?400:c===0x95?350:556}return w*size/1000}
+function pdfClean(s){return String(s==null?'':s).replace(/[″“”]/g,'"').replace(/[′‘’]/g,"'").replace(/[–—−]/g,'-').replace(/≈/g,'~').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/…/g,'...').replace(/→/g,'->').replace(/•/g,'\u0095').replace(/[\u{1F000}-\u{1FFFF}☀-➿️]/gu,'').replace(/[^\x20-\x7E\xA9\xB0\xB7\xD7\x95]/g,'?')}
+function pdfW(s,bold,size){const T=bold?PDF_BW:PDF_HW;let w=0;for(const ch of s){const c=ch.charCodeAt(0);w+=c>=32&&c<=126?T[c-32]:c===0xD7?584:c===0xB7?278:c===0xA9?737:c===0xB0?400:c===0x95?350:556}return w*size/1000}
 function pdfEsc(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
 function pdfWrap(s,maxW,bold,size){const out=[];for(const par of pdfClean(s).split('\n')){let line='';for(const w of par.split(' ')){const tr=line?line+' '+w:w;if(pdfW(tr,bold,size)<=maxW||!line)line=tr;else{out.push(line);line=w}}out.push(line)}return out}
 function pdfRgb(h){const n=parseInt(h.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255].map(v=>v.toFixed(3)).join(' ')}
-function pdfJpeg(c){const u=c.toDataURL('image/jpeg',0.88),b=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return{data:a,w:c.width,h:c.height}}
+function pdfJpeg(c,q){const u=c.toDataURL('image/jpeg',q||0.88),b=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return{data:a,w:c.width,h:c.height}}
 function pdfLogo(){try{const im=document.querySelector('.logo img.aid');if(!im||!im.naturalWidth)return null;const nw=im.naturalWidth,nh=im.naturalHeight,k=nh/62,cl=Math.round(3*k),cr=Math.round(5*k),ct=Math.round(3*k),c=document.createElement('canvas');c.width=nw-cl-cr;c.height=nh-2*ct;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,cl,ct,c.width,c.height,0,0,c.width,c.height);return pdfJpeg(c)}catch(e){return null}}
+/* extra simulation pictures for the end of the PDF: the same room from several angles, in English, then the user's own view is put back */
+function pdfViews(){
+ if(!gl||!cv.clientWidth||!cv.clientHeight||typeof M==='undefined'||!M)return[];
+ const VW=1000,VH=650;/* pictures are always landscape, whatever shape the on-screen canvas has */
+ Object.defineProperty(cv,'clientWidth',{configurable:true,get:()=>VW});Object.defineProperty(cv,'clientHeight',{configurable:true,get:()=>VH});
+ const sv={lang:S.lang,view:S.view,sel:S.sel,yaw:cam.yaw,pitch:cam.pitch,dist:cam.dist,pz:cam.planZoom,M0:M,ov:Object.assign({},S.overlays),wire:S.cc?S.cc.wiring:null},out=[];
+ const snapTo=(title,sub)=>{const k=Math.min(1,1500/cv.width),c=document.createElement('canvas');c.width=Math.round(cv.width*k);c.height=Math.round(cv.height*k);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0,c.width,c.height);x.drawImage(lb,0,0,c.width,c.height);const j=pdfJpeg(c,0.84);j.title=title;j.sub=sub;out.push(j)};
+ const cc=isCC(),d=Math.max(S.W,S.L,6),far=d*1.7+2.5,mid=d*1.15+3;
+ const view=(mode,yaw,pitch,dist)=>{S.view=mode;cam.yaw=yaw;cam.pitch=pitch;cam.dist=dist;cam.planZoom=1;draw()};
+ try{
+  S.lang='en';M=build();S.sel=null;
+  view('3d',0.55,0.5,far);snapTo('3D overview','Seen from a high corner at the back of the room, looking toward the display.');
+  if(cc&&S.cc)S.cc.wiring=true;
+  view('plan',0,0.5,far);snapTo(cc?'Plan view with cable routes':'Plan view','Seen from above. Distances and positions are to scale.');
+  if(cc&&S.cc)S.cc.wiring=sv.wire;
+  view('3d',0.05,0.27,mid);snapTo('From the back of the room','The view a person at the back of the room has toward the display.');
+  view('3d',Math.PI/2,0.22,mid);snapTo('Side view','Seen from the side of the room, display wall on the left.');
+  view('3d',-0.6,0.3,mid);snapTo('Angled view from the participants','Looking diagonally from the participants\' side toward the display.');
+  if(!cc){const has=M.has||{},ks=['audio','mic','cam'].filter(k=>has[k]);
+   if(ks.length){ks.forEach(k=>S.overlays[k]=true);refresh();S.lang='en';M=build();view('plan',0,0.5,far);
+    snapTo('Coverage','Sound, microphone and camera coverage of the room, seen from above.')}}
+ }catch(e){console.error('pdfViews',e)}
+ finally{try{delete cv.clientWidth;delete cv.clientHeight}catch(e){}try{S.lang=sv.lang;S.view=sv.view;S.sel=sv.sel;cam.yaw=sv.yaw;cam.pitch=sv.pitch;cam.dist=sv.dist;cam.planZoom=sv.pz;if(S.cc&&sv.wire!=null)S.cc.wiring=sv.wire;
+  const ovChanged=['audio','mic','cam'].some(k=>!!S.overlays[k]!==!!sv.ov[k]);S.overlays=sv.ov;
+  if(ovChanged)refresh();M=sv.M0&&!ovChanged?sv.M0:M;draw()}catch(e){console.error('pdfViews restore',e)}}
+ return out}
 function pdfSnap(){try{const k=Math.min(1,1800/cv.width),c=document.createElement('canvas');c.width=Math.round(cv.width*k);c.height=Math.round(cv.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0,c.width,c.height);x.drawImage(lb,0,0,c.width,c.height);return pdfJpeg(c)}catch(e){return null}}
 /* the English data for the PDF: rebuild the model with the language switched, then restore */
 function pdfData(){const l=S.lang,old=M;S.lang='en';try{M=build();if(isCC())return ccPdfD(M);const m=M,meet=isMeet(),far=m.far;
  const sp=t('space.'+S.space),sc=meet?t('sc.'+S.scenario+'.n'):'',lay=layLabel(),plat=meet?platLabel():'';
  const disp=m.bom.find(r=>r.g==='display');
  return{meet,sp,sc,lay,plat,W:S.W,L:S.L,H:S.H,people:S.people,seats:m.seats.length,far,pct:m.pct,has:m.has,min:m.min,rec:m.rec,ifp:m.ifp,disp:disp?disp.name:'',
-  bom:m.bom.map(r=>({g:t('groups.'+r.g),name:r.name,q:r.q})),tips:m.tips.slice(),warn:m.warn.slice(),hl:hlPoints().map(p=>{const i=p.indexOf('|');return[p.slice(0,i),p.slice(i+1)]}),mount:m.ifp&&m.ifp.mount,needs:needsLines(),ref:refCode(),link:designLink(),brief:[['Needed',BRIEF.when&&t('ld.w.'+BRIEF.when)],['Rooms',BRIEF.rooms&&t('ld.r.'+BRIEF.rooms)],['Buyer',BRIEF.buyer&&t('ld.b.'+BRIEF.buyer)]].filter(r=>r[1])}}
+  bom:m.bom.map(r=>({g:t('groups.'+r.g),name:r.name,q:r.q})),tips:m.tips.slice(),warn:m.warn.slice(),hl:hlPoints().map(p=>{const i=p.indexOf('|');return[p.slice(0,i),p.slice(i+1)]}),mount:m.ifp&&m.ifp.mount,needs:needsLines(),ref:refCode(),link:designLink(),sld:stdSld(),brief:[['Needed',BRIEF.when&&t('ld.w.'+BRIEF.when)],['Rooms',BRIEF.rooms&&t('ld.r.'+BRIEF.rooms)],['Buyer',BRIEF.buyer&&t('ld.b.'+BRIEF.buyer)]].filter(r=>r[1])}}
  finally{S.lang=l;M=old}}
 function pdfBuild(){
- const D=pdfData(),snap=pdfSnap(),logo=pdfLogo(),NAVY='#0e1830',GREEN='#1fa971',INK='#10233f',MUTED='#5d6c82',LINE='#e3e8ef',SOFT='#f4f6fa';
- const PW=595,PH=842,MX=40,CW=PW-2*MX,TOP=92,BOT=60,pages=[];let ops,y,pg=0;
+ const D=pdfData(),snap=pdfSnap(),logo=pdfLogo(),vws=pdfViews(),NAVY='#0e1830',GREEN='#1fa971',INK='#10233f',MUTED='#5d6c82',LINE='#e3e8ef',SOFT='#f4f6fa';
+ let PW=595,PH=842;const MX=40,TOP=92,BOT=60,pages=[],psz=[];let CW=PW-2*MX,ops,y,pg=0;
  const fc=h=>pdfRgb(h);
  const text=(s,x,yy,size,bold,col)=>{ops.push(`BT /${bold?'F2':'F1'} ${size} Tf ${fc(col||INK)} rg ${x.toFixed(1)} ${(PH-yy).toFixed(1)} Td (${pdfEsc(pdfClean(s))}) Tj ET`)};
  const rect=(x,yy,w,h,col)=>ops.push(`${fc(col)} rg ${x.toFixed(1)} ${(PH-yy-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
  const hline=(x1,x2,yy,col,wd)=>ops.push(`${fc(col)} RG ${wd||0.6} w ${x1} ${(PH-yy).toFixed(1)} m ${x2} ${(PH-yy).toFixed(1)} l S`);
  const img=(nm,x,yy,w,h)=>ops.push(`q ${w.toFixed(1)} 0 0 ${h.toFixed(1)} ${x.toFixed(1)} ${(PH-yy-h).toFixed(1)} cm /${nm} Do Q`);
- const newPage=()=>{ops=[];pages.push(ops);pg++;
+ const newPage=(pw,ph)=>{PW=pw||595;PH=ph||842;CW=PW-2*MX;ops=[];pages.push(ops);psz.push([PW,PH]);pg++;
   if(logo){const h=46,w=h*logo.w/logo.h;img('Im2',MX-4,22,w,h)}
   text('SMART ROOM DESIGN',PW-MX-pdfW('SMART ROOM DESIGN',true,8),42,8,true,GREEN);text('Room Solution Summary',PW-MX-pdfW('Room Solution Summary',false,9),55,9,false,MUTED);text('Ref '+D.ref,PW-MX-pdfW('Ref '+D.ref,true,8),66,8,true,NAVY);
   rect(0,78,PW,2.5,NAVY);rect(0,80.5,PW,1.5,GREEN);y=TOP+6;
@@ -2393,13 +2527,43 @@ function pdfBuild(){
  for(const ln of pdfWrap('This summary is a design estimate based on typical published product figures. Final models, quantities and pricing are confirmed in our formal quotation. Please send it to us and we will prepare the quotation with you.',CW-32,false,9)){text(ln,MX+16,y+9,9,false,INK);y+=12}
  y+=3;if(D.link)for(const ln of pdfWrap('Open this design online: '+D.link,CW-32,false,7.5)){text(ln,MX+16,y+9,7.5,false,MUTED);y+=10}
  y+=3;text('WhatsApp +'+CONFIG.contact.whatsapp+'   |   '+CONFIG.contact.email+'   |   www.auraintegrasi.com',MX+16,y+9,9,true,NAVY);
+ /* appendix: simulation pictures from several angles, then the single-line diagram and the port list */
+ if(vws.length){newPage();h2('Room simulation views');
+  for(const ln of pdfWrap('Pictures of this design from different angles, as simulated in the Smart Room Designer. Open the link on the last page to look around the room in 3D.',CW,false,8.5)){text(ln,MX,y+8,8.5,false,MUTED);y+=11}y+=6;
+  vws.forEach((v,k)=>{const w=CW,h=Math.min(250,w*v.h/v.w),ww=h*v.w/v.h;need(h+36);
+   text(v.title,MX,y+10,10,true,NAVY);text(v.sub,MX+pdfW(v.title,true,10)+10,y+10,8,false,MUTED);y+=16;
+   rect(MX-0.5,y-0.5,w+1,h+1,LINE);rect(MX,y,w,h,'#ffffff');img('Im'+(3+k),MX+(w-ww)/2,y,ww,h);y+=h+14})}
+ /* single-line diagram and port list: drawn as vector graphics on a page sized so the writing stays readable */
+ if(D.sld&&D.sld.items&&D.sld.items.length){const d=D.sld,se=k=>SLT.en[k],used=['hdmi','ext','eth','usb','aud','net','ctl'].filter(k=>d.links.some(l=>l.ty===k));
+  const opts=[[595,842,1],[842,595,1],[842,1191,0.707]].map(([w,h,f])=>{const sc=Math.min(1,(w-2*MX)/d.w,(h-BOT-TOP-96)/d.h);return{w,h,sc,eff:sc*f}}).sort((a,b)=>b.eff-a.eff||(a.w===595?-1:1)),o=opts.find(q=>q.w===595&&q.h===842&&q.sc>=0.6)||opts[0],sc=o.sc;
+  newPage(o.w,o.h);text(se('pdfT').toUpperCase(),MX,y+9,9,true,GREEN);y+=15;hline(MX,PW-MX,y,LINE,0.8);y+=9;
+  for(const ln of pdfWrap(d.std?se('sub'):se('sub'),CW,false,8.5)){text(ln,MX,y+8,8.5,false,MUTED);y+=11}
+  y+=10;{let lx=MX;used.forEach(k=>{const lb=sldWt(k,d.std,'en'),w=pdfW(lb,false,7.5);if(lx+w+34>PW-MX){lx=MX;y+=11}
+   ops.push(`${fc(CCWC[k])} RG 1.8 w ${k==='net'||k==='ctl'?'[3 2] 0 d':'[] 0 d'} ${lx} ${(PH-y-4).toFixed(1)} m ${lx+20} ${(PH-y-4).toFixed(1)} l S [] 0 d`);text(lb,lx+25,y,7.5,false,INK);lx+=w+42});y+=14}
+  const ox=MX+Math.max(0,(CW-d.w*sc)/2),oy=y,T=(v)=>v*sc;
+  const stroke=(pts,col,wd,dash)=>ops.push(`${fc(col)} RG ${wd.toFixed(2)} w ${dash?'['+dash+'] 0 d':'[] 0 d'} ${pts.map((q,i)=>q[0].toFixed(1)+' '+(PH-q[1]).toFixed(1)+(i?' l':' m')).join(' ')} S [] 0 d`);
+  const rct=(x,yy,w,h,fill,line)=>ops.push(`${fc(fill)} rg ${line?fc(line)+' RG 0.7 w ':''}${x.toFixed(1)} ${(PH-yy-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re ${line?'B':'f'}`);
+  d.hd.forEach(h=>{if(!h.txt)return;text(h.txt.toUpperCase(),ox+T(h.x),oy+T(h.y),T(12),true,GREEN);hline(ox+T(h.x),ox+T(h.x+h.w),oy+T(h.y+6),'#d5deea',0.6)});
+  d.links.forEach(l=>{stroke(l.pts.map(q=>[ox+T(q[0]),oy+T(q[1])]),CCWC[l.ty],T(2.4),l.ty==='net'||l.ty==='ctl'?`${(T(6)).toFixed(1)} ${(T(4)).toFixed(1)}`:'');
+   if(l.lab){const fs=T(11),tw=pdfW(l.lab,true,fs);rct(ox+T(l.lx)-1,oy+T(l.ly)-fs+1,tw+2,fs+1,'#ffffff');text(l.lab,ox+T(l.lx),oy+T(l.ly),fs,true,INK)}});
+  d.items.forEach(b=>{const bx=ox+T(b.x),by=oy+T(b.y),bw=T(b.w),bh=T(b.h);rct(bx,by,bw,bh,'#ffffff','#c3d0e2');rct(bx+0.4,by+0.4,bw-0.8,T(b.th)-0.4,'#eef4fb');rct(bx,by+T(3),T(4),bh-T(6),b.acc);
+   b.tl.forEach((q,i)=>text(q,bx+T(12),by+T(19+i*18),T(15),true,NAVY));b.dl.forEach((q,i)=>text(q,bx+T(12),by+T(b.th+14+i*15),T(12.5),false,MUTED));
+   b.ports.forEach(pt=>{const r=pt.side==='r',py=oy+T(pt.y),fs=T(13);hline(bx+T(6),bx+bw-T(6),oy+T(pt.y-pt.hh/2),'#e8eef5',0.5);
+    pt.wl.forEach((q,i)=>{const yy=py-T((pt.wl.length-1)*8)+T(i*16)+T(4.5);text(q,r?bx+bw-T(15)-pdfW(q,false,fs):bx+T(15),yy,fs,false,INK)});
+    const sx=r?bx+bw:bx,sq=T(11);rct(sx-sq/2,py-sq/2,sq,sq,CCWC[pt.ty],'#ffffff')})});
+  /* port list per product */
+  newPage();h2(se('tbl'));const cw=[118,26,125,125,121],th=se('th');
+  rect(MX,y,CW,17,NAVY);{let cx=MX;th.forEach((q,i)=>{text(q,cx+5,y+12,8,true,'#ffffff');cx+=cw[i]})}y+=17;
+  d.rows.forEach((r,ri)=>{const cells=r.map((q,i)=>pdfWrap(q,cw[i]-10,i===0,8)),hh=Math.max(...cells.map(c=>c.length))*10.5+8;need(hh);if(ri%2===0)rect(MX,y,CW,hh,SOFT);
+   let cx=MX;cells.forEach((c,i)=>{c.forEach((ln,k)=>text(ln,cx+5,y+11+k*10.5,8,i===0,i===0?NAVY:INK));cx+=cw[i]});y+=hh;hline(MX,PW-MX,y,LINE,0.4)});
+  y+=8;for(const ln of pdfWrap(d.std?se('tNote'):se('note'),CW,false,8)){need(11);text(ln,MX,y+8,8,false,MUTED);y+=11}}
  /* ---- assemble the PDF file ---- */
  const chunks=[],off=[];let len=0;
  const push=x=>{const b=typeof x==='string'?Uint8Array.from(x,c=>c.charCodeAt(0)&255):x;chunks.push(b);len+=b.length};
  const obj=(n,body)=>{off[n]=len;push(n+' 0 obj\n');push(body);push('\nendobj\n')};
  const stream=(n,dict,bytes)=>{off[n]=len;push(n+' 0 obj\n<< '+dict+' /Length '+bytes.length+' >>\nstream\n');push(bytes);push('\nendstream\nendobj\n')};
  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
- const nP=pages.length,first=7;/* objects: 1 catalog, 2 pages, 3 F1, 4 F2, 5 snapshot, 6 logo, then pages */
+ const nP=pages.length,first=7;/* objects: 1 catalog, 2 pages, 3 F1, 4 F2, 5 snapshot, 6 logo, then pages, then the extra pictures */
  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
  obj(2,'<< /Type /Pages /Count '+nP+' /Kids ['+pages.map((_,i)=>(first+i*2)+' 0 R').join(' ')+'] >>');
  obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
@@ -2408,10 +2572,11 @@ function pdfBuild(){
  if(snap)stream(5,imgDict(snap),snap.data);else obj(5,'null');
  if(logo)stream(6,imgDict(logo),logo.data);else obj(6,'null');
  pages.forEach((p,i)=>{const pn=first+i*2,cn=pn+1;
-  p.push(`BT /F1 7.5 Tf ${fc(MUTED)} rg ${PW-MX-pdfW('Page '+(i+1)+' of '+nP,false,7.5)} 28 Td (Page ${i+1} of ${nP}) Tj ET`);
-  obj(pn,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Contents ${cn} 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << ${snap?'/Im1 5 0 R ':''}${logo?'/Im2 6 0 R ':''}>> >> >>`);
+  p.push(`BT /F1 7.5 Tf ${fc(MUTED)} rg ${psz[i][0]-MX-pdfW('Page '+(i+1)+' of '+nP,false,7.5)} 28 Td (Page ${i+1} of ${nP}) Tj ET`);
+  obj(pn,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${psz[i][0]} ${psz[i][1]}] /Contents ${cn} 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << ${snap?'/Im1 5 0 R ':''}${logo?'/Im2 6 0 R ':''}${vws.map((_,k)=>'/Im'+(3+k)+' '+(first+nP*2+k)+' 0 R ').join('')}>> >> >>`);
   const bytes=Uint8Array.from(p.join('\n'),c=>c.charCodeAt(0)&255);stream(cn,'',bytes)});
- const total=first+nP*2,xr=len;
+ vws.forEach((v,k)=>stream(first+nP*2+k,imgDict(v),v.data));
+ const total=first+nP*2+vws.length,xr=len;
  push('xref\n0 '+total+'\n0000000000 65535 f \n');for(let i=1;i<total;i++)push(String(off[i]).padStart(10,'0')+' 00000 n \n');
  push('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');
  return{blob:new Blob(chunks,{type:'application/pdf'}),name:`Smart-Room-Design-${S.W}x${S.L}m.pdf`}}
